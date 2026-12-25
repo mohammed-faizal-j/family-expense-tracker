@@ -15,6 +15,20 @@ import type {
 } from "@/lib/types";
 
 /**
+ * Everything needed to fill an empty household with sample data in one go.
+ * Entries mirror the create inputs; `userId` is honoured only for admins
+ * (other members' entries are attributed to the caller, same as create*).
+ */
+export interface SeedPlan {
+  budgets: Array<{ categoryId: string; amountPaise: number }>;
+  expenses: ExpenseInput[];
+  incomes: IncomeInput[];
+  bills: BillInput[];
+  /** Bill (looked up by name among the plan's bills) to mark paid, if any. */
+  paidBill: { name: string; period: string } | null;
+}
+
+/**
  * Everything the app can do with a household's data. Two implementations
  * exist: SQLite for zero-setup local use and Supabase for the cloud.
  * Both enforce the same rules:
@@ -62,6 +76,12 @@ export interface Store {
 
   /** Admin only: deletes all expenses, income, budgets and bills (including sample data). */
   clearHouseholdData(): Promise<void>;
+
+  /**
+   * Fills a household with demo records (budgets, expenses, income, bills and
+   * one paid bill). The caller checks that the household is empty.
+   */
+  seedSampleData(plan: SeedPlan): Promise<void>;
 }
 
 /** Thrown for expected, user-facing failures (validation, permissions, not found). */

@@ -106,10 +106,12 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-public-key
 
 Notes:
 
-- `supabase/schema.sql` is checked against a real PostgreSQL engine (PGlite) with stubbed Supabase
-  auth — RLS isolation, ownership rules, bill payments, admin RPCs and clear-data all pass — but it
-  has **not yet been run inside a live Supabase project** from this workspace. Run it in your own
-  project and test signup/expense/invite there before sharing the link.
+- `supabase/schema.sql` is idempotent: after pulling updates, paste and run the whole file again in
+  the SQL Editor — it replaces policies/functions in place and leaves existing data alone. It is
+  checked against a real PostgreSQL engine (PGlite) with stubbed Supabase auth — RLS isolation,
+  ownership rules, admin on-behalf-of-member entries, bill payments, admin RPCs and clear-data all
+  pass — and signup, household creation, joining by invite code and sample-data loading have been
+  exercised against a live Supabase project.
 - Security model: every table is protected by RLS. Members can read their household's data and
   manage expenses/income/budgets/bills/categories; direct writes to expenses/income are further
   restricted to admins or the owner. Household settings and membership changes go through

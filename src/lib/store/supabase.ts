@@ -17,7 +17,7 @@ import type {
   Role,
 } from "@/lib/types";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { StoreError, type Store } from "./types";
+import { StoreError, type SeedPlan, type Store } from "./types";
 
 /**
  * Supabase implementation of the store. Tables and RLS live in
@@ -830,6 +830,95 @@ export async function createSupabaseStore(): Promise<Store> {
       await requireAdmin();
       const { error } = await supabase.rpc("clear_household_data");
       if (error) throw new StoreError(error.message || "Could not clear household data.");
+    },
+
+    async seedSampleData(plan: SeedPlan): Promise<void> {
+      const user = await requireMember();
+
+      // Load the household's categories and members once so every planned
+      // record can be checked and attributed without extra round trips.
+      const [categoryRes, memberRes] = await Promise.all([
+        supabase.from("categories").select("id").eq("household_id", user.householdId),
+        supabase.from("profiles").select("id").eq("household_id", user.householdId),
+      ]);
+      if (categoryRes.error) throw new StoreError(categoryRes.error.message || "Could not load categories.");
+      if (memberRes.error) throw new StoreError(memberRes.error.message || "Could not load household members.");
+      const categoryIds = new Set((categoryRes.data ?? []).map((row) => (row as { id: string }).id));
+      const memberIds = new Set((memberRes.data ?? []).map((row) => (row as { id: string }).id));
+
+      const requireCategory = (categoryId: string): string => {
+        if (!categoryIds.has(categoryId)) throw new StoreError("That category no longer exists.");
+        return categoryId;
+      };
+      const ownerFor = (requested: string): string => {
+        if (user.role !== "admin" || !requested) return user.id;
+        if (!memberIds.has(requested)) throw new StoreError("That member is no longer part of this household.");
+        return requested;
+      };
+
+      const budgetRows = plan.budgets.map((budget) => ({
+        household_id: user.householdId,
+        category_id: requireCategory(budget.categoryId),
+        amount_paise: checkAmount(budget.amountPaise),
+      }));
+      const incomeRows = plan.incomes.map((income) => ({
+        household_id: user.householdId,
+        user_id: ownerFor(income.userId),
+        source: cleanName(income.source, "Source", 80),
+        amount_paise: checkAmount(income.amountPaise),
+        notes: cleanNotes(income.notes),
+        received_on: checkDate(income.receivedOn, "Date"),
+      }));
+      const billRows = plan.bills.map((bill) => ({
+        household_id: user.householdId,
+        name: cleanName(bill.name, "Bill name", 60),
+        category_id: requireCategory(bill.categoryId),
+        amount_paise: checkAmount(bill.amountPaise),
+        due_day: checkDueDay(bill.dueDay),
+        notes: cleanNotes(bill.notes),
+      }));
+      const expenseRows = plan.expenses.map((expense) => ({
+        household_id: user.householdId,
+        user_id: ownerFor(expense.userId),
+        category_id: requireCategory(expense.categoryId),
+        amount_paise: checkAmount(expense.amountPaise),
+        description: cleanName(expense.description, "Description", 80),
+        notes: cleanNotes(expense.notes),
+        spent_on: checkDate(expense.spentOn, "Date"),
+      }));
+
+      // One batch request per table instead of one request per sample row.
+      if (budgetRows.length > 0) {
+        const { error } = await supabase
+          .from("budgets")
+          .upsert(budgetRows, { onConflict: "household_id,category_id" });
+        if (error) throw new StoreError(error.message || "Could not save sample budgets.");
+      }
+      if (incomeRows.length > 0) {
+        const { error } = await supabase.from("incomes").insert(incomeRows);
+        if (error) throw new StoreError(error.message || "Could not save sample income.");
+      }
+      let savedBills: Array<{ id: string; name: string }> = [];
+      if (billRows.length > 0) {
+        const { data, error } = await supabase.from("bills").insert(billRows).select("id, name");
+        if (error) throw new StoreError(error.message || "Could not save sample bills.");
+        savedBills = (data ?? []) as Array<{ id: string; name: string }>;
+      }
+      if (expenseRows.length > 0) {
+        const { error } = await supabase.from("expenses").insert(expenseRows);
+        if (error) throw new StoreError(error.message || "Could not save sample expenses.");
+      }
+      const paidBill = plan.paidBill;
+      if (paidBill) {
+        const bill = savedBills.find((row) => row.name === paidBill.name);
+        if (bill) {
+          const { error } = await supabase.rpc("mark_bill_paid", {
+            p_bill_id: bill.id,
+            p_period: paidBill.period,
+          });
+          if (error) throw new StoreError(error.message || "Could not mark the sample bill paid.");
+        }
+      }
     },
   };
 }

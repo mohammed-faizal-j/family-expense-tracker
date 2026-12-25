@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { requireHousehold } from "@/lib/auth";
 import { addMonths, currentMonth, daysInMonth, todayISO } from "@/lib/dates";
 import { createStore } from "@/lib/store";
-import { storeError } from "@/lib/store/types";
+import { storeError, type SeedPlan } from "@/lib/store/types";
 import type { ActionResult, Category } from "@/lib/types";
 
 /** Three months of realistic household activity, in rupees. */
@@ -102,8 +102,12 @@ export async function seedSampleDataAction(): Promise<ActionResult> {
     const owners = members.length > 0 ? members : [{ id: user.id }];
     const ownerFor = (index: number) => owners[index % owners.length];
 
+    // Build the whole plan first; the store decides how to write it (SQLite
+    // writes one by one, Supabase sends one batch per table).
+    const plan: SeedPlan = { budgets: [], expenses: [], incomes: [], bills: [], paidBill: null };
+
     for (const [categoryName, rupees] of SAMPLE_BUDGETS) {
-      await store.setBudget(pick(categoryName).id, rupees * 100);
+      plan.budgets.push({ categoryId: pick(categoryName).id, amountPaise: rupees * 100 });
     }
 
     for (const targetMonth of months) {
@@ -117,7 +121,7 @@ export async function seedSampleDataAction(): Promise<ActionResult> {
 
       for (const income of SAMPLE_INCOMES) {
         if (income.owner >= owners.length) continue;
-        await store.createIncome({
+        plan.incomes.push({
           amountPaise: income.rupees * 100,
           source: income.source,
           notes: income.notes,
@@ -127,7 +131,7 @@ export async function seedSampleDataAction(): Promise<ActionResult> {
       }
 
       for (const expense of SAMPLE_EXPENSES) {
-        await store.createExpense({
+        plan.expenses.push({
           amountPaise: expense.rupees * 100,
           description: expense.description,
           notes: null,
@@ -139,7 +143,7 @@ export async function seedSampleDataAction(): Promise<ActionResult> {
     }
 
     for (const bill of SAMPLE_BILLS) {
-      await store.createBill({
+      plan.bills.push({
         name: bill.name,
         amountPaise: bill.rupees * 100,
         dueDay: bill.dueDay,
@@ -149,9 +153,9 @@ export async function seedSampleDataAction(): Promise<ActionResult> {
     }
 
     // Mark rent as paid for this month so bill states and reports tell a story.
-    const savedBills = await store.listBills();
-    const rent = savedBills.find((bill) => bill.name === "House rent");
-    if (rent) await store.markBillPaid(rent.id, month);
+    plan.paidBill = { name: "House rent", period: month };
+
+    await store.seedSampleData(plan);
   } catch (error) {
     return { error: storeError(error) };
   }

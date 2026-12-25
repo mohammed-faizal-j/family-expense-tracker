@@ -20,7 +20,7 @@ import type {
 } from "@/lib/types";
 import { generateInviteCode, getDb, newId, nowISO, runInTransaction } from "./local-db";
 import { getLocalSessionUser } from "./local-auth";
-import { StoreError, type Store } from "./types";
+import { StoreError, type SeedPlan, type Store } from "./types";
 
 interface HouseholdRow {
   id: string;
@@ -247,7 +247,7 @@ export function createLocalStore(): Store {
       .get(id, householdId) as IncomeRow | undefined;
   }
 
-  return {
+  const store: Store = {
     // ---------------------------------------------------------------- household
     async getHousehold(): Promise<Household> {
       const user = await requireMember();
@@ -769,7 +769,30 @@ export function createLocalStore(): Store {
         db.prepare("DELETE FROM bills WHERE household_id = ?").run(admin.householdId);
       });
     },
+
+    async seedSampleData(plan: SeedPlan): Promise<void> {
+      // Local SQLite writes are synchronous and fast, so the existing
+      // per-record methods (and their validation) are reused as-is.
+      for (const budget of plan.budgets) {
+        await store.setBudget(budget.categoryId, budget.amountPaise);
+      }
+      for (const income of plan.incomes) {
+        await store.createIncome(income);
+      }
+      for (const expense of plan.expenses) {
+        await store.createExpense(expense);
+      }
+      for (const bill of plan.bills) {
+        await store.createBill(bill);
+      }
+      if (plan.paidBill) {
+        const bills = await store.listBills();
+        const bill = bills.find((item) => item.name === plan.paidBill!.name);
+        if (bill) await store.markBillPaid(bill.id, plan.paidBill.period);
+      }
+    },
   };
+  return store;
 }
 
 /** Creates a household for the signed-in local user, seeds default categories, and makes them admin. */

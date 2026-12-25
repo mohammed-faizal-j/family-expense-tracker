@@ -135,6 +135,22 @@ as $$
   )
 $$;
 
+-- True when p_user is a member of the caller's household. Used by the insert
+-- policies below so an admin can record an expense or income entry on behalf
+-- of another member (the "who paid?" picker).
+create or replace function public.is_household_member(p_user uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = p_user and household_id = public.current_household_id()
+  )
+$$;
+
 -- Creates a profile row for every new Supabase Auth user.
 create or replace function public.handle_new_user()
 returns trigger
@@ -247,7 +263,10 @@ create policy expenses_insert on public.expenses
   for insert to authenticated
   with check (
     household_id = (select public.current_household_id())
-    and user_id = (select auth.uid())
+    and (
+      user_id = (select auth.uid())
+      or ((select public.is_admin()) and public.is_household_member(user_id))
+    )
   );
 
 drop policy if exists expenses_update on public.expenses;
@@ -281,7 +300,10 @@ create policy incomes_insert on public.incomes
   for insert to authenticated
   with check (
     household_id = (select public.current_household_id())
-    and user_id = (select auth.uid())
+    and (
+      user_id = (select auth.uid())
+      or ((select public.is_admin()) and public.is_household_member(user_id))
+    )
   );
 
 drop policy if exists incomes_update on public.incomes;
@@ -641,6 +663,9 @@ grant execute on function public.current_household_id() to authenticated;
 
 revoke all on function public.is_admin() from public, anon, authenticated;
 grant execute on function public.is_admin() to authenticated;
+
+revoke all on function public.is_household_member(uuid) from public, anon, authenticated;
+grant execute on function public.is_household_member(uuid) to authenticated;
 
 revoke all on function public.handle_new_user() from public, anon, authenticated;
 

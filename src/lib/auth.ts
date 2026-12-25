@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import type { AuthUser, HouseholdUser } from "./types";
 import { createSupabaseServerClient, isSupabaseConfigured } from "./supabase/server";
@@ -28,6 +29,12 @@ interface SupabaseProfileRow {
 
 export async function getAuthUser(): Promise<AuthUser | null> {
   if (!isSupabaseConfigured()) return getLocalSessionUser();
+
+  // Supabase's client reads the clock (session expiry) right after `cookies()`.
+  // With Partial Prefetching that read would otherwise run during runtime
+  // prerendering and trip Cache Components' unstable-value check, so opt the
+  // caller into request-time rendering first (same as the local branch).
+  await io();
 
   const supabase = await createSupabaseServerClient();
   const {
