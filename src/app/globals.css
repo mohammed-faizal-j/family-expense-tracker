@@ -1,26 +1,213 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: #f7f4ec;
+  --color-paper-deep: #efe9dc;
+  --color-cream: #fffdf8;
+  --color-ink: #1c2a24;
+  --color-ink-soft: #5f6c64;
+  --color-forest: #0f6b4f;
+  --color-forest-deep: #14382c;
+  --color-saffron: #e8a33d;
+  --color-line: #e6dfd0;
+  --font-sans: var(--font-manrope), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(232, 163, 61, 0.35);
+  color: #14231d;
+}
+
+:where(a, button, [role="button"], summary):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-forest) 55%, transparent);
+  outline-offset: 2px;
+}
+
+:where(input, select, textarea) {
+  font-family: inherit;
+}
+
+/* Make the native date picker icon sit nicely on the warm inputs. */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+@keyframes expense-tracker-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes expense-tracker-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expense-tracker-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes expense-tracker-toast {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes expense-tracker-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes expense-tracker-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes expense-tracker-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade {
+  animation: expense-tracker-fade 0.22s ease-out both;
+}
+
+.animate-rise {
+  animation: expense-tracker-rise 0.5s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+
+.animate-sheet {
+  animation: expense-tracker-sheet 0.28s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+
+.animate-toast {
+  animation: expense-tracker-toast 0.24s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+
+.animate-pop {
+  animation: expense-tracker-pop 0.4s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+
+.stagger-in > * {
+  animation: expense-tracker-rise 0.5s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+
+.stagger-in > *:nth-child(1) {
+  animation-delay: 0.02s;
+}
+.stagger-in > *:nth-child(2) {
+  animation-delay: 0.07s;
+}
+.stagger-in > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.stagger-in > *:nth-child(4) {
+  animation-delay: 0.17s;
+}
+.stagger-in > *:nth-child(5) {
+  animation-delay: 0.22s;
+}
+.stagger-in > *:nth-child(6) {
+  animation-delay: 0.27s;
+}
+.stagger-in > *:nth-child(7) {
+  animation-delay: 0.32s;
+}
+.stagger-in > *:nth-child(8) {
+  animation-delay: 0.37s;
+}
+
+.skeleton {
+  background: linear-gradient(100deg, #eae3d5 20%, #f7f2e8 40%, #eae3d5 60%);
+  background-size: 200% 100%;
+  animation: expense-tracker-shimmer 1.5s linear infinite;
+}
+
+.bg-dotted {
+  background-image: radial-gradient(rgba(28, 42, 36, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.bg-grid-soft {
+  background-image:
+    linear-gradient(to right, rgba(28, 42, 36, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 42, 36, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Thin, warm scrollbars for inner lists. */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(28, 42, 36, 0.2) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
