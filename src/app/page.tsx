@@ -128,7 +128,10 @@ export default function LandingPage() {
       />
 
       {/* ------------------------------------------------------------ nav */}
-      <header className="sticky top-0 z-50 border-b border-line/60 bg-paper/80 backdrop-blur-md">
+      <header
+        className="sticky top-0 z-50 border-b border-line/60 bg-paper/80 backdrop-blur-md"
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
+      >
         <div className="mx-auto flex h-[72px] w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <BrandMark />
           <nav className="hidden items-center gap-7 text-sm font-semibold text-ink-soft md:flex" aria-label="Landing">

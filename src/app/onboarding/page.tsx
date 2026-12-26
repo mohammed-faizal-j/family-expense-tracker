@@ -37,7 +37,10 @@ async function OnboardingContent() {
         className="bg-dotted pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
       />
 
-      <header className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 py-5 sm:px-6">
+      <header
+        className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 py-5 sm:px-6"
+        style={{ paddingTop: "calc(1.25rem + env(safe-area-inset-top))" }}
+      >
         <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Expense Tracker home">
           <span className="grid size-10 place-items-center rounded-2xl bg-[#14382c] font-display text-[25px] font-bold leading-none text-saffron shadow-[0_8px_20px_-8px_rgba(20,56,44,0.55)]">
             ₹

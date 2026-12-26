@@ -76,7 +76,10 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
       </aside>
 
       {/* ------------------------------------------------------ form panel */}
-      <main className="relative flex flex-1 flex-col px-4 py-6 sm:px-8 lg:justify-center lg:px-12 xl:px-20">
+      <main
+        className="relative flex flex-1 flex-col px-4 py-6 sm:px-8 lg:justify-center lg:px-12 xl:px-20"
+        style={{ paddingTop: "calc(1.5rem + env(safe-area-inset-top))" }}
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_85%_0%,rgba(232,163,61,0.16),transparent_65%)]"

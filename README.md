@@ -25,6 +25,11 @@ with amounts in Indian rupees (₹) and dates in Asia/Kolkata.
 - **Sample data** — load three months of demo activity into an empty household (dashboard or
   Settings) to explore the app instantly, then wipe it again from **Settings → Start fresh →
   Clear all data** (admin only; keeps logins, members, invite code and categories).
+- **Installable app (PWA)** — install Expense Tracker to a phone or desktop home screen with its own
+  icon and full-screen window. It has app shortcuts (Add expense, Dashboard, Bills, Reports), a
+  web app manifest and a service worker that caches static assets and shows a branded offline
+  screen when the connection drops. Household data still needs the internet, and private pages are
+  never cached. Install from **Settings → Install app**.
 
 Deliberately out of scope for v1: receipt uploads and CSV import/export.
 
@@ -162,6 +167,36 @@ alternative that offers a **persistent disk**, with Node 22.5+ and `LOCAL_DB_PAT
 file on that disk (e.g. `/var/data/expense-tracker.db`). Serverless hosts like Vercel/Netlify can't
 keep SQLite data across deploys or requests, so use Supabase mode there.
 
+## Install as an app (PWA)
+
+Expense Tracker is a progressive web app. Any HTTPS deployment (including Vercel) — or
+`http://localhost` with `npm run build && npm run start` — can be installed like a native app:
+
+- **Android / Chrome / Edge / desktop:** open **Settings → Install app** and press **Install app**
+  (or use the browser menu → **Install app**). App shortcuts appear on long-press (Add expense,
+  Dashboard, Bills, Reports).
+- **iPhone / iPad:** open the site in Safari → **Share** → **Add to Home Screen**.
+- The installed app launches in its own standalone window with the ₹ app icon and the warm paper
+  theme colour.
+
+How it works:
+
+- [`src/app/manifest.ts`](src/app/manifest.ts) serves the web app manifest at
+  `/manifest.webmanifest` (name, icons, colours, shortcuts); icons live in `public/icons/` and
+  `src/app/apple-icon.png` is the 180px Apple touch icon.
+- [`public/sw.js`](public/sw.js) is the service worker, registered by
+  `src/components/pwa/PwaManager.tsx` in production builds only. It precaches
+  `public/offline.html` + the app icons and caches `/_next/static/*` assets and icons cache-first.
+  HTML navigations are network-only: if the network is unreachable the worker shows the branded
+  offline page with a retry button. Authenticated pages and Supabase responses are never stored in
+  the cache, so a shared device can’t open someone’s household data offline. Signing in and
+  saving changes still need a connection.
+- `next.config.ts` sends `Cache-Control: no-cache, no-store, must-revalidate` and the correct
+  `Content-Type` for `/sw.js`, and `src/proxy.ts` skips the auth proxy for PWA files.
+- If you edit `public/sw.js`, bump `SW_VERSION` so installed clients pick up the new precache and
+  drop old caches. In development the service worker is not registered, so `npm run dev` never
+  serves stale chunks.
+
 ## Scripts
 
 | Command | What it does |
@@ -192,11 +227,14 @@ src/
       bills/          Recurring bills with mark-paid / undo
       reports/        Six-month reports & charts
       settings/       Profile, household, invite code, members, categories, sample data + clear
-    error.tsx, not-found.tsx, globals.css, layout.tsx
+    manifest.ts       PWA web app manifest (icons, shortcuts, standalone display)
+    apple-icon.png    Apple touch icon (180px)
+    error.tsx, not-found.tsx, globals.css, layout.tsx (mounts PwaManager)
   components/
     ui/               Buttons, modal, forms, toasts, month switcher, copy button
     layout/           AppShell, PageHeader, StatCard, EmptyState, skeletons
     charts/           DonutChart, CategoryDonut, CashflowBars, MemberSpend
+    pwa/              PwaManager (service worker registration), InstallAppCard, pwa-client store
     expenses/ income/ budgets/ bills/ settings/ auth/
   lib/
     types.ts          Domain types + default categories
@@ -214,7 +252,11 @@ src/
       supabase.ts     Supabase store implementation
       index.ts        createStore() backend switch
     supabase/server.ts  Supabase server client + isSupabaseConfigured()
-  proxy.ts            Refreshes Supabase auth cookies when configured
+  proxy.ts            Refreshes Supabase auth cookies when configured (skips PWA files)
+public/
+  sw.js               Service worker (offline fallback + static asset cache)
+  offline.html        Branded offline screen
+  icons/              PWA PNG icons (192, 512, maskable 512, shortcut 96)
 supabase/schema.sql   Tables, RLS, triggers and RPCs for Supabase mode
 ```
 

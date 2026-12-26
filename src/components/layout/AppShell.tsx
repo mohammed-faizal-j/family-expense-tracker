@@ -172,7 +172,10 @@ export function AppShell({ user, children }: { user: AppShellUser; children: Rea
 
       {/* -------------------------------------------------------------- main area */}
       <div className="lg:pl-[264px]">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-line/70 bg-paper/85 px-4 py-3 backdrop-blur-md lg:hidden">
+        <header
+          className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-line/70 bg-paper/85 px-4 pb-3 backdrop-blur-md lg:hidden"
+          style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top))" }}
+        >
           <Link href="/dashboard" className="flex items-center gap-2">
             <span className="grid size-8 place-items-center rounded-xl bg-[#14382c] font-display text-lg font-bold leading-none text-saffron">
               ₹
@@ -204,7 +207,8 @@ export function AppShell({ user, children }: { user: AppShellUser; children: Rea
       <Link
         href="/expenses?new=1"
         aria-label="Add expense"
-        className="fixed bottom-[80px] right-4 z-40 grid size-14 place-items-center rounded-2xl bg-forest text-white shadow-[0_16px_34px_-10px_rgba(15,107,79,0.75)] transition active:scale-95 lg:hidden"
+        style={{ bottom: "calc(5rem + env(safe-area-inset-bottom))" }}
+        className="fixed right-4 z-40 grid size-14 place-items-center rounded-2xl bg-forest text-white shadow-[0_16px_34px_-10px_rgba(15,107,79,0.75)] transition active:scale-95 lg:hidden"
       >
         <Plus className="size-6" />
       </Link>

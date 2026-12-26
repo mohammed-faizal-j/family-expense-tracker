@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="robots" content="noindex" />
+    <title>You’re offline · Expense Tracker</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f7f4ec;
+        --cream: #fffdf8;
+        --forest: #14382c;
+        --forest-bright: #0f6b4f;
+        --saffron: #e8a33d;
+        --ink: #1c2a24;
+        --ink-soft: #5f6c64;
+        --line: #e6dfd0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100dvh;
+        padding: 24px;
+        background:
+          radial-gradient(60% 55% at 82% 0%, rgba(232, 163, 61, 0.2), transparent 65%),
+          radial-gradient(55% 50% at 8% 100%, rgba(15, 107, 79, 0.12), transparent 60%),
+          var(--paper);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        text-align: center;
+      }
+      main {
+        width: 100%;
+        max-width: 420px;
+        padding: 34px 26px 30px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: var(--cream);
+        box-shadow: 0 30px 60px -42px rgba(20, 56, 44, 0.55);
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        border-radius: 22px;
+        background: var(--forest);
+        color: #f9f3e4;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 1;
+        position: relative;
+        box-shadow: 0 16px 30px -14px rgba(20, 56, 44, 0.6);
+      }
+      .mark::after {
+        content: "";
+        position: absolute;
+        top: 10px;
+        right: 11px;
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        background: var(--saffron);
+      }
+      .eyebrow {
+        margin: 22px 0 0;
+        color: var(--forest-bright);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 10px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+      }
+      p {
+        margin: 12px 0 0;
+        color: var(--ink-soft);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      button {
+        margin-top: 24px;
+        width: 100%;
+        min-height: 48px;
+        border: 0;
+        border-radius: 16px;
+        background: var(--forest-bright);
+        color: #fff;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 12px 26px -14px rgba(15, 107, 79, 0.8);
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      button:focus-visible {
+        outline: 2px solid rgba(15, 107, 79, 0.55);
+        outline-offset: 3px;
+      }
+      .hint {
+        margin-top: 14px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark" aria-hidden="true">₹</div>
+      <p class="eyebrow">Expense Tracker</p>
+      <h1>You’re offline.</h1>
+      <p>
+        We can’t reach your household ledger without an internet connection. Your data is safe —
+        reconnect, then try again.
+      </p>
+      <button type="button" onclick="window.location.reload()">Try again</button>
+      <p class="hint">
+        When you’re back online, tap Try again to reload your household ledger.
+      </p>
+    </main>
+  </body>
+</html>

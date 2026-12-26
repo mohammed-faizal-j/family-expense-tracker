@@ -9,6 +9,7 @@ import {
   LogOut,
   RefreshCw,
   Server,
+  Smartphone,
   Sparkles,
   Tags,
   Trash2,
@@ -20,6 +21,7 @@ import { clearHouseholdDataAction, regenerateInviteCodeAction } from "@/actions/
 import { seedSampleDataAction } from "@/actions/seed";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageSkeleton } from "@/components/layout/Skeleton";
+import { InstallAppCard } from "@/components/pwa/InstallAppCard";
 import { CategoriesManager } from "@/components/settings/CategoriesManager";
 import { SettingsSection } from "@/components/settings/SettingsSection";
 import { HouseholdNameForm, MembersList, ProfileForm } from "@/components/settings/SettingsForms";
@@ -293,6 +295,15 @@ async function SettingsContent() {
           </div>
         </SettingsSection>
       ) : null}
+
+      {/* ---------------------------------------------------------- install app */}
+      <SettingsSection
+        icon={<Smartphone className="size-[18px]" aria-hidden="true" />}
+        title="Install app"
+        description="Put Expense Tracker on your home screen or desktop — it opens full-screen, like a native app."
+      >
+        <InstallAppCard />
+      </SettingsSection>
 
       {/* ------------------------------------------------------- data + session */}
       <div className="grid gap-5 lg:grid-cols-2">
