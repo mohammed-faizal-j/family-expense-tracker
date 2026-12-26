@@ -71,7 +71,7 @@ const SAMPLE_BILLS: ReadonlyArray<{
 export async function seedSampleDataAction(): Promise<ActionResult> {
   const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     const [categories, members, expenses, incomes, bills, budgets] = await Promise.all([
       store.listCategories(),
       store.listMembers(),

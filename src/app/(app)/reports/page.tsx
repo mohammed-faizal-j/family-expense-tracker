@@ -119,7 +119,7 @@ async function ReportsContent({ searchParams }: ReportsPageProps) {
   const prevMonth = addMonths(month, -1);
   const months = lastMonths(month, 6);
 
-  const store = await createStore();
+  const store = await createStore(user);
   const [expenses, incomes, members] = await Promise.all([
     store.listExpenses({ from: `${months[0]}-01`, to: monthRange(month).to }),
     store.listIncomes({ from: `${months[0]}-01`, to: monthRange(month).to }),

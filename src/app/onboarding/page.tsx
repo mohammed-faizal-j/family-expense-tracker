@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { Home, KeyRound, LogOut, Users } from "lucide-react";
 import { signOutAction } from "@/actions/auth";
 import { CreateHouseholdForm, JoinHouseholdForm } from "@/components/auth/OnboardingForms";
+import { BrandMark } from "@/components/brand/Logo";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { requireUser } from "@/lib/auth";
 
@@ -42,10 +43,8 @@ async function OnboardingContent() {
         style={{ paddingTop: "calc(1.25rem + env(safe-area-inset-top))" }}
       >
         <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Expense Tracker home">
-          <span className="grid size-10 place-items-center rounded-2xl bg-[#14382c] font-display text-[25px] font-bold leading-none text-saffron shadow-[0_8px_20px_-8px_rgba(20,56,44,0.55)]">
-            ₹
-          </span>
-          <span className="whitespace-nowrap font-display text-[18px] font-semibold tracking-[-0.02em] text-ink sm:text-[24px]">
+          <BrandMark className="h-11 w-auto sm:h-12" preload />
+          <span className="whitespace-nowrap font-display text-[20px] font-semibold tracking-[-0.02em] text-ink sm:text-[24px]">
             Expense Tracker
           </span>
         </Link>

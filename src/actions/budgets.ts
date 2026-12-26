@@ -15,9 +15,9 @@ export async function saveBudgetAction(
   const result = validateBudgetForm(formData);
   if (!result.values) return { fieldErrors: result.fieldErrors };
 
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.setBudget(result.values.categoryId, result.values.amountPaise);
   } catch (error) {
     return { error: storeError(error) };
@@ -27,9 +27,9 @@ export async function saveBudgetAction(
 }
 
 export async function deleteBudgetAction(id: string): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.deleteBudget(id);
   } catch (error) {
     return { error: storeError(error) };
@@ -39,9 +39,9 @@ export async function deleteBudgetAction(id: string): Promise<ActionResult> {
 }
 
 export async function deleteBudgetForCategoryAction(categoryId: string): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     const budgets = await store.listBudgets();
     const budget = budgets.find((item) => item.categoryId === categoryId);
     if (!budget) return { error: "That budget no longer exists." };

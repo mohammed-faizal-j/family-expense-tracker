@@ -145,7 +145,7 @@ async function DashboardContent({
   const selectedLabel = monthLabel(month);
   const isCurrent = month === thisMonth;
 
-  const store = await createStore();
+  const store = await createStore(user);
   const [allExpenses, allIncomes, bills, budgets, categories] = await Promise.all([
     store.listExpenses(),
     store.listIncomes(),

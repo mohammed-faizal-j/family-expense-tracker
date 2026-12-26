@@ -11,7 +11,7 @@
  *
  * Bump SW_VERSION whenever the precache list or caching logic changes.
  */
-const SW_VERSION = "v1";
+const SW_VERSION = "v2";
 const CACHE_PREFIX = "expense-tracker-";
 const PRECACHE = `${CACHE_PREFIX}precache-${SW_VERSION}`;
 const RUNTIME = `${CACHE_PREFIX}runtime-${SW_VERSION}`;
@@ -61,7 +61,8 @@ self.addEventListener("activate", (event) => {
 function isCacheableAsset(pathname) {
   return (
     pathname.startsWith("/_next/static/") ||
-    pathname === "/icon.svg" ||
+    pathname === "/icon.png" ||
+    pathname === "/apple-icon.png" ||
     pathname === "/favicon.ico" ||
     pathname === "/icons/icon-192.png" ||
     pathname === "/icons/icon-512.png" ||

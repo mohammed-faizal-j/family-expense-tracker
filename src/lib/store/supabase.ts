@@ -1,6 +1,8 @@
 import "server-only";
+import { getAuthUser } from "@/lib/auth";
 import { isValidISODate, isValidMonth, monthLabel } from "@/lib/dates";
 import type {
+  AuthUser,
   Bill,
   BillInput,
   Budget,
@@ -25,13 +27,6 @@ import { StoreError, type SeedPlan, type Store } from "./types";
  * ownership rules for expenses/income, and admin-only household management.
  * The adapter mirrors the local store's checks to return friendly errors.
  */
-
-interface ProfileRow {
-  id: string;
-  full_name: string;
-  household_id: string | null;
-  role: string;
-}
 
 interface HouseholdRow {
   id: string;
@@ -85,6 +80,18 @@ interface IncomeRow {
   user_id: string;
   created_at: string;
   user: { full_name: string } | { full_name: string }[] | null;
+}
+
+interface ExpenseMeta {
+  id: string;
+  user_id: string;
+  bill_id: string | null;
+  bill_period: string | null;
+}
+
+interface IncomeMeta {
+  id: string;
+  user_id: string;
 }
 
 interface BudgetRow {
@@ -147,40 +154,25 @@ function checkDate(value: string, label: string): string {
   return value;
 }
 
-export async function createSupabaseStore(): Promise<Store> {
+export async function createSupabaseStore(actor?: HouseholdUser): Promise<Store> {
   const supabase = await createSupabaseServerClient();
-  let cachedProfile: ProfileRow | undefined;
+  // Actions pass the household user they already loaded; pages pass the one
+  // from `requireHousehold()`. The fallback is memoized by React.cache during
+  // a render, so this store never adds its own auth round trip.
+  let cachedActor: AuthUser | undefined = actor;
 
-  async function loadProfile(force = false): Promise<ProfileRow> {
-    if (cachedProfile && !force) return cachedProfile;
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
-    if (authError || !user) throw new StoreError("Please sign in to continue.");
-    const { data, error } = await supabase
-      .from("profiles")
-      .select("id, full_name, household_id, role")
-      .eq("id", user.id)
-      .maybeSingle();
-    if (error) throw new StoreError(error.message || "Could not load your profile.");
-    const profile = data as unknown as ProfileRow | null;
-    if (!profile) throw new StoreError("Please sign in to continue.");
-    cachedProfile = profile;
-    return profile;
+  async function loadActor(): Promise<AuthUser> {
+    if (cachedActor) return cachedActor;
+    const user = await getAuthUser();
+    if (!user) throw new StoreError("Please sign in to continue.");
+    cachedActor = user;
+    return user;
   }
 
   async function requireMember(): Promise<HouseholdUser> {
-    const profile = await loadProfile(true);
-    if (!profile.household_id) throw new StoreError("Join or create a household first.");
-    return {
-      id: profile.id,
-      email: "",
-      fullName: profile.full_name,
-      householdId: profile.household_id,
-      role: profile.role === "admin" ? "admin" : "member",
-      householdName: null,
-    };
+    const user = await loadActor();
+    if (!user.householdId) throw new StoreError("Join or create a household first.");
+    return { ...user, householdId: user.householdId };
   }
 
   async function requireAdmin(): Promise<HouseholdUser> {
@@ -200,7 +192,7 @@ export async function createSupabaseStore(): Promise<Store> {
     return Boolean(data);
   }
 
-  async function getCategoryOrThrow(categoryId: string, householdId: string): Promise<CategoryRow> {
+  async function fetchCategory(categoryId: string, householdId: string): Promise<CategoryRow | null> {
     const { data, error } = await supabase
       .from("categories")
       .select("id, name, icon, color")
@@ -208,20 +200,13 @@ export async function createSupabaseStore(): Promise<Store> {
       .eq("household_id", householdId)
       .maybeSingle();
     if (error) throw new StoreError(error.message || "Could not load that category.");
-    if (!data) throw new StoreError("That category no longer exists.");
-    return data as unknown as CategoryRow;
+    return (data as unknown as CategoryRow | null) ?? null;
   }
 
-  async function assertCategoryNameFree(householdId: string, name: string, exceptId?: string): Promise<void> {
-    let query = supabase
-      .from("categories")
-      .select("id")
-      .eq("household_id", householdId)
-      .ilike("name", name);
-    if (exceptId) query = query.neq("id", exceptId);
-    const { data, error } = await query.limit(1);
-    if (error) throw new StoreError(error.message || "Could not check category names.");
-    if (data && data.length > 0) throw new StoreError(`A category called "${name}" already exists.`);
+  async function getCategoryOrThrow(categoryId: string, householdId: string): Promise<CategoryRow> {
+    const category = await fetchCategory(categoryId, householdId);
+    if (!category) throw new StoreError("That category no longer exists.");
+    return category;
   }
 
   const EXPENSE_SELECT =
@@ -290,26 +275,26 @@ export async function createSupabaseStore(): Promise<Store> {
     };
   }
 
-  async function fetchExpense(id: string, householdId: string): Promise<ExpenseRow | null> {
+  async function fetchExpenseMeta(id: string, householdId: string): Promise<ExpenseMeta | null> {
     const { data, error } = await supabase
       .from("expenses")
-      .select(EXPENSE_SELECT)
+      .select("id, user_id, bill_id, bill_period")
       .eq("id", id)
       .eq("household_id", householdId)
       .maybeSingle();
     if (error) throw new StoreError(error.message || "Could not load that expense.");
-    return (data as unknown as ExpenseRow | null) ?? null;
+    return (data as unknown as ExpenseMeta | null) ?? null;
   }
 
-  async function fetchIncome(id: string, householdId: string): Promise<IncomeRow | null> {
+  async function fetchIncomeMeta(id: string, householdId: string): Promise<IncomeMeta | null> {
     const { data, error } = await supabase
       .from("incomes")
-      .select(INCOME_SELECT)
+      .select("id, user_id")
       .eq("id", id)
       .eq("household_id", householdId)
       .maybeSingle();
     if (error) throw new StoreError(error.message || "Could not load that income entry.");
-    return (data as unknown as IncomeRow | null) ?? null;
+    return (data as unknown as IncomeMeta | null) ?? null;
   }
 
   return {
@@ -382,17 +367,16 @@ export async function createSupabaseStore(): Promise<Store> {
     },
 
     async updateProfile(fullNameInput: string): Promise<void> {
-      const profile = await loadProfile(true);
+      const user = await loadActor();
       const fullName = cleanName(fullNameInput, "Name", 80);
       const { data, error } = await supabase
         .from("profiles")
         .update({ full_name: fullName })
-        .eq("id", profile.id)
+        .eq("id", user.id)
         .select("id")
         .maybeSingle();
       if (error) throw new StoreError(error.message || "Could not update your profile.");
       if (!data) throw new StoreError("Could not update your profile.");
-      cachedProfile = undefined;
     },
 
     // ---------------------------------------------------------------- categories
@@ -414,7 +398,8 @@ export async function createSupabaseStore(): Promise<Store> {
       const name = cleanName(input.name, "Category name", 30);
       const icon = cleanName(input.icon, "Icon", 8);
       const color = /^#[0-9a-fA-F]{6}$/.test(input.color) ? input.color : "#64748b";
-      await assertCategoryNameFree(user.householdId, name);
+      // The case-insensitive unique index on (household_id, lower(name))
+      // catches duplicates in the same round trip as the insert.
       const { error } = await supabase.from("categories").insert({
         household_id: user.householdId,
         name,
@@ -429,11 +414,9 @@ export async function createSupabaseStore(): Promise<Store> {
 
     async updateCategory(id: string, input: CategoryInput): Promise<void> {
       const user = await requireMember();
-      await getCategoryOrThrow(id, user.householdId);
       const name = cleanName(input.name, "Category name", 30);
       const icon = cleanName(input.icon, "Icon", 8);
       const color = /^#[0-9a-fA-F]{6}$/.test(input.color) ? input.color : "#64748b";
-      await assertCategoryNameFree(user.householdId, name, id);
       const { data, error } = await supabase
         .from("categories")
         .update({ name, icon, color })
@@ -450,7 +433,6 @@ export async function createSupabaseStore(): Promise<Store> {
 
     async deleteCategory(id: string): Promise<void> {
       const user = await requireMember();
-      await getCategoryOrThrow(id, user.householdId);
       const [expenseRes, billRes] = await Promise.all([
         supabase
           .from("expenses")
@@ -505,18 +487,22 @@ export async function createSupabaseStore(): Promise<Store> {
 
     async createExpense(input: ExpenseInput): Promise<void> {
       const user = await requireMember();
-      const category = await getCategoryOrThrow(input.categoryId, user.householdId);
       const amountPaise = checkAmount(input.amountPaise);
       const description = cleanName(input.description, "Description", 80);
       const notes = cleanNotes(input.notes);
       const spentOn = checkDate(input.spentOn, "Date");
       let ownerId = user.id;
+      let ownerCheck: Promise<boolean> = Promise.resolve(true);
       if (user.role === "admin" && input.userId) {
-        if (!(await isHouseholdMember(input.userId, user.householdId))) {
-          throw new StoreError("That member is no longer part of this household.");
-        }
         ownerId = input.userId;
+        if (ownerId !== user.id) ownerCheck = isHouseholdMember(ownerId, user.householdId);
       }
+      // Category and owner checks are independent; run them together.
+      const [category, ownerOk] = await Promise.all([
+        getCategoryOrThrow(input.categoryId, user.householdId),
+        ownerCheck,
+      ]);
+      if (!ownerOk) throw new StoreError("That member is no longer part of this household.");
       const { error } = await supabase.from("expenses").insert({
         household_id: user.householdId,
         user_id: ownerId,
@@ -531,22 +517,31 @@ export async function createSupabaseStore(): Promise<Store> {
 
     async updateExpense(id: string, input: ExpenseInput): Promise<void> {
       const user = await requireMember();
-      const existing = await fetchExpense(id, user.householdId);
-      if (!existing) throw new StoreError("That expense no longer exists.");
-      if (user.role !== "admin" && existing.user_id !== user.id) {
-        throw new StoreError("You can only edit expenses you added.");
-      }
-      const category = await getCategoryOrThrow(input.categoryId, user.householdId);
       const amountPaise = checkAmount(input.amountPaise);
       const description = cleanName(input.description, "Description", 80);
       const notes = cleanNotes(input.notes);
       const spentOn = checkDate(input.spentOn, "Date");
+      const requestedOwner = user.role === "admin" ? input.userId || null : null;
+      const ownerCheck =
+        requestedOwner && requestedOwner !== user.id
+          ? isHouseholdMember(requestedOwner, user.householdId)
+          : Promise.resolve(true);
+      // The existing row, its new category and (when an admin reassigns the
+      // expense) the new owner are fetched in one parallel wave.
+      const [existing, category, ownerOk] = await Promise.all([
+        fetchExpenseMeta(id, user.householdId),
+        fetchCategory(input.categoryId, user.householdId),
+        ownerCheck,
+      ]);
+      if (!existing) throw new StoreError("That expense no longer exists.");
+      if (user.role !== "admin" && existing.user_id !== user.id) {
+        throw new StoreError("You can only edit expenses you added.");
+      }
+      if (!category) throw new StoreError("That category no longer exists.");
       let ownerId = existing.user_id;
-      if (user.role === "admin" && input.userId && input.userId !== existing.user_id) {
-        if (!(await isHouseholdMember(input.userId, user.householdId))) {
-          throw new StoreError("That member is no longer part of this household.");
-        }
-        ownerId = input.userId;
+      if (requestedOwner && requestedOwner !== existing.user_id) {
+        if (!ownerOk) throw new StoreError("That member is no longer part of this household.");
+        ownerId = requestedOwner;
       }
       const { error } = await supabase
         .from("expenses")
@@ -565,26 +560,32 @@ export async function createSupabaseStore(): Promise<Store> {
 
     async deleteExpense(id: string): Promise<void> {
       const user = await requireMember();
-      const existing = await fetchExpense(id, user.householdId);
-      if (!existing) throw new StoreError("That expense no longer exists.");
-      if (user.role !== "admin" && existing.user_id !== user.id) {
-        throw new StoreError("You can only delete expenses you added.");
-      }
-      const { error } = await supabase
+      // RLS only lets the owner or an admin delete the row, and the deleted
+      // row comes back in the same request so bill-linked expenses can be
+      // unlinked straight away. A miss is diagnosed with one follow-up read.
+      const { data, error } = await supabase
         .from("expenses")
         .delete()
         .eq("id", id)
-        .eq("household_id", user.householdId);
+        .eq("household_id", user.householdId)
+        .select("id, bill_id, bill_period")
+        .maybeSingle();
       if (error) throw new StoreError(error.message || "Could not delete that expense.");
+      if (!data) {
+        const existing = await fetchExpenseMeta(id, user.householdId);
+        if (!existing) throw new StoreError("That expense no longer exists.");
+        throw new StoreError("You can only delete expenses you added.");
+      }
+      const deleted = data as unknown as Pick<ExpenseMeta, "bill_id" | "bill_period">;
       // A bill-linked expense is the record of a bill being paid; removing it
       // frees the bill so it can be marked paid again.
-      if (existing.bill_id && existing.bill_period) {
+      if (deleted.bill_id && deleted.bill_period) {
         const { error: billError } = await supabase
           .from("bills")
           .update({ last_paid_period: null, last_paid_by: null })
-          .eq("id", existing.bill_id)
+          .eq("id", deleted.bill_id)
           .eq("household_id", user.householdId)
-          .eq("last_paid_period", existing.bill_period);
+          .eq("last_paid_period", deleted.bill_period);
         if (billError) throw new StoreError(billError.message || "Could not update the linked bill.");
       }
     },
@@ -614,10 +615,10 @@ export async function createSupabaseStore(): Promise<Store> {
       const receivedOn = checkDate(input.receivedOn, "Date");
       let ownerId = user.id;
       if (user.role === "admin" && input.userId) {
-        if (!(await isHouseholdMember(input.userId, user.householdId))) {
+        ownerId = input.userId;
+        if (ownerId !== user.id && !(await isHouseholdMember(ownerId, user.householdId))) {
           throw new StoreError("That member is no longer part of this household.");
         }
-        ownerId = input.userId;
       }
       const { error } = await supabase.from("incomes").insert({
         household_id: user.householdId,
@@ -632,21 +633,27 @@ export async function createSupabaseStore(): Promise<Store> {
 
     async updateIncome(id: string, input: IncomeInput): Promise<void> {
       const user = await requireMember();
-      const existing = await fetchIncome(id, user.householdId);
-      if (!existing) throw new StoreError("That income entry no longer exists.");
-      if (user.role !== "admin" && existing.user_id !== user.id) {
-        throw new StoreError("You can only edit income you added.");
-      }
       const amountPaise = checkAmount(input.amountPaise);
       const source = cleanName(input.source, "Source", 80);
       const notes = cleanNotes(input.notes);
       const receivedOn = checkDate(input.receivedOn, "Date");
+      const requestedOwner = user.role === "admin" ? input.userId || null : null;
+      const ownerCheck =
+        requestedOwner && requestedOwner !== user.id
+          ? isHouseholdMember(requestedOwner, user.householdId)
+          : Promise.resolve(true);
+      const [existing, ownerOk] = await Promise.all([
+        fetchIncomeMeta(id, user.householdId),
+        ownerCheck,
+      ]);
+      if (!existing) throw new StoreError("That income entry no longer exists.");
+      if (user.role !== "admin" && existing.user_id !== user.id) {
+        throw new StoreError("You can only edit income you added.");
+      }
       let ownerId = existing.user_id;
-      if (user.role === "admin" && input.userId && input.userId !== existing.user_id) {
-        if (!(await isHouseholdMember(input.userId, user.householdId))) {
-          throw new StoreError("That member is no longer part of this household.");
-        }
-        ownerId = input.userId;
+      if (requestedOwner && requestedOwner !== existing.user_id) {
+        if (!ownerOk) throw new StoreError("That member is no longer part of this household.");
+        ownerId = requestedOwner;
       }
       const { error } = await supabase
         .from("incomes")
@@ -664,17 +671,21 @@ export async function createSupabaseStore(): Promise<Store> {
 
     async deleteIncome(id: string): Promise<void> {
       const user = await requireMember();
-      const existing = await fetchIncome(id, user.householdId);
-      if (!existing) throw new StoreError("That income entry no longer exists.");
-      if (user.role !== "admin" && existing.user_id !== user.id) {
-        throw new StoreError("You can only delete income you added.");
-      }
-      const { error } = await supabase
+      // Owner-or-admin is enforced by RLS in this single round trip; only a
+      // miss needs a follow-up read to tell "gone" from "not yours".
+      const { data, error } = await supabase
         .from("incomes")
         .delete()
         .eq("id", id)
-        .eq("household_id", user.householdId);
+        .eq("household_id", user.householdId)
+        .select("id")
+        .maybeSingle();
       if (error) throw new StoreError(error.message || "Could not delete that income entry.");
+      if (!data) {
+        const existing = await fetchIncomeMeta(id, user.householdId);
+        if (!existing) throw new StoreError("That income entry no longer exists.");
+        throw new StoreError("You can only delete income you added.");
+      }
     },
 
     // ---------------------------------------------------------------- budgets
@@ -743,11 +754,11 @@ export async function createSupabaseStore(): Promise<Store> {
 
     async createBill(input: BillInput): Promise<void> {
       const user = await requireMember();
-      const category = await getCategoryOrThrow(input.categoryId, user.householdId);
       const name = cleanName(input.name, "Bill name", 60);
       const amountPaise = checkAmount(input.amountPaise);
       const dueDay = checkDueDay(input.dueDay);
       const notes = cleanNotes(input.notes);
+      const category = await getCategoryOrThrow(input.categoryId, user.householdId);
       const { error } = await supabase.from("bills").insert({
         household_id: user.householdId,
         name,
@@ -761,19 +772,23 @@ export async function createSupabaseStore(): Promise<Store> {
 
     async updateBill(id: string, input: BillInput): Promise<void> {
       const user = await requireMember();
-      const { data: existing, error: findError } = await supabase
-        .from("bills")
-        .select("id")
-        .eq("id", id)
-        .eq("household_id", user.householdId)
-        .maybeSingle();
-      if (findError) throw new StoreError(findError.message || "Could not load that bill.");
-      if (!existing) throw new StoreError("That bill no longer exists.");
-      const category = await getCategoryOrThrow(input.categoryId, user.householdId);
       const name = cleanName(input.name, "Bill name", 60);
       const amountPaise = checkAmount(input.amountPaise);
       const dueDay = checkDueDay(input.dueDay);
       const notes = cleanNotes(input.notes);
+      // Check that the bill still exists while loading its new category.
+      const [existingRes, category] = await Promise.all([
+        supabase
+          .from("bills")
+          .select("id")
+          .eq("id", id)
+          .eq("household_id", user.householdId)
+          .maybeSingle(),
+        fetchCategory(input.categoryId, user.householdId),
+      ]);
+      if (existingRes.error) throw new StoreError(existingRes.error.message || "Could not load that bill.");
+      if (!existingRes.data) throw new StoreError("That bill no longer exists.");
+      if (!category) throw new StoreError("That category no longer exists.");
       const { error } = await supabase
         .from("bills")
         .update({
@@ -887,30 +902,45 @@ export async function createSupabaseStore(): Promise<Store> {
         spent_on: checkDate(expense.spentOn, "Date"),
       }));
 
-      // One batch request per table instead of one request per sample row.
-      if (budgetRows.length > 0) {
-        const { error } = await supabase
-          .from("budgets")
-          .upsert(budgetRows, { onConflict: "household_id,category_id" });
-        if (error) throw new StoreError(error.message || "Could not save sample budgets.");
-      }
-      if (incomeRows.length > 0) {
-        const { error } = await supabase.from("incomes").insert(incomeRows);
-        if (error) throw new StoreError(error.message || "Could not save sample income.");
-      }
-      let savedBills: Array<{ id: string; name: string }> = [];
-      if (billRows.length > 0) {
-        const { data, error } = await supabase.from("bills").insert(billRows).select("id, name");
-        if (error) throw new StoreError(error.message || "Could not save sample bills.");
-        savedBills = (data ?? []) as Array<{ id: string; name: string }>;
-      }
-      if (expenseRows.length > 0) {
-        const { error } = await supabase.from("expenses").insert(expenseRows);
-        if (error) throw new StoreError(error.message || "Could not save sample expenses.");
-      }
+      // One batch request per table, all sent together: only marking the
+      // sample bill paid has to wait for the inserted bill ids.
+      const [budgetError, incomeError, billResult, expenseError] = await Promise.all([
+        budgetRows.length > 0
+          ? supabase
+              .from("budgets")
+              .upsert(budgetRows, { onConflict: "household_id,category_id" })
+              .then(({ error }) => error?.message ?? null)
+          : null,
+        incomeRows.length > 0
+          ? supabase
+              .from("incomes")
+              .insert(incomeRows)
+              .then(({ error }) => error?.message ?? null)
+          : null,
+        billRows.length > 0
+          ? supabase
+              .from("bills")
+              .insert(billRows)
+              .select("id, name")
+              .then(({ data, error }) => ({
+                error: error?.message ?? null,
+                bills: (data ?? []) as Array<{ id: string; name: string }>,
+              }))
+          : { error: null, bills: [] as Array<{ id: string; name: string }> },
+        expenseRows.length > 0
+          ? supabase
+              .from("expenses")
+              .insert(expenseRows)
+              .then(({ error }) => error?.message ?? null)
+          : null,
+      ]);
+      if (budgetError) throw new StoreError(budgetError || "Could not save sample budgets.");
+      if (incomeError) throw new StoreError(incomeError || "Could not save sample income.");
+      if (billResult.error) throw new StoreError(billResult.error || "Could not save sample bills.");
+      if (expenseError) throw new StoreError(expenseError || "Could not save sample expenses.");
       const paidBill = plan.paidBill;
       if (paidBill) {
-        const bill = savedBills.find((row) => row.name === paidBill.name);
+        const bill = billResult.bills.find((row) => row.name === paidBill.name);
         if (bill) {
           const { error } = await supabase.rpc("mark_bill_paid", {
             p_bill_id: bill.id,

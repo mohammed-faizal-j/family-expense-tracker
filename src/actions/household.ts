@@ -15,9 +15,9 @@ export async function updateProfileAction(
   const nameError = validateName(fullName, "Name", 80);
   if (nameError) return { fieldErrors: { fullName: nameError } };
 
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.updateProfile(fullName);
   } catch (error) {
     return { error: storeError(error) };
@@ -34,9 +34,9 @@ export async function updateHouseholdNameAction(
   const nameError = validateName(name, "Household name", 60);
   if (nameError) return { fieldErrors: { name: nameError } };
 
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.updateHouseholdName(name);
   } catch (error) {
     return { error: storeError(error) };
@@ -46,10 +46,10 @@ export async function updateHouseholdNameAction(
 }
 
 export async function regenerateInviteCodeAction(): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   let inviteCode = "";
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     inviteCode = await store.regenerateInviteCode();
   } catch (error) {
     return { error: storeError(error) };
@@ -59,10 +59,10 @@ export async function regenerateInviteCodeAction(): Promise<ActionResult> {
 }
 
 export async function setMemberRoleAction(memberId: string, role: Role): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   if (role !== "admin" && role !== "member") return { error: "Invalid role." };
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.setMemberRole(memberId, role);
   } catch (error) {
     return { error: storeError(error) };
@@ -72,9 +72,9 @@ export async function setMemberRoleAction(memberId: string, role: Role): Promise
 }
 
 export async function removeMemberAction(memberId: string): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.removeMember(memberId);
   } catch (error) {
     return { error: storeError(error) };
@@ -85,9 +85,9 @@ export async function removeMemberAction(memberId: string): Promise<ActionResult
 
 /** Admin only: wipes expenses, income, budgets and bills but keeps logins and categories. */
 export async function clearHouseholdDataAction(): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.clearHouseholdData();
   } catch (error) {
     return { error: storeError(error) };

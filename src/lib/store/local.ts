@@ -141,10 +141,11 @@ function sqlErrorCode(error: unknown): string {
   return "";
 }
 
-export function createLocalStore(): Store {
+export function createLocalStore(actor?: HouseholdUser): Store {
   const db = getDb();
 
   async function requireActor(): Promise<AuthUser> {
+    if (actor) return actor;
     const user = await getLocalSessionUser();
     if (!user) throw new StoreError("Please sign in to continue.");
     return user;

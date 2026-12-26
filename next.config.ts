@@ -29,6 +29,12 @@ const nextConfig: NextConfig = {
         source: "/offline.html",
         headers: [{ key: "Cache-Control", value: "no-cache" }],
       },
+      {
+        // Brand artwork is small and changes rarely; let browsers keep it for a
+        // day and revalidate in the background instead of refetching per page.
+        source: "/brand/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
     ];
   },
 };

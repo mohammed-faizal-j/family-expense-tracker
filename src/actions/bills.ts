@@ -17,9 +17,9 @@ export async function saveBillAction(
   const result = validateBillForm(formData);
   if (!result.values) return { fieldErrors: result.fieldErrors };
 
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     if (id) await store.updateBill(id, result.values);
     else await store.createBill(result.values);
   } catch (error) {
@@ -30,9 +30,9 @@ export async function saveBillAction(
 }
 
 export async function deleteBillAction(id: string): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.deleteBill(id);
   } catch (error) {
     return { error: storeError(error) };
@@ -43,10 +43,10 @@ export async function deleteBillAction(id: string): Promise<ActionResult> {
 
 /** Marks a bill paid for a YYYY-MM period, recording the linked expense. */
 export async function markBillPaidAction(billId: string, period: string): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   if (!isValidMonth(period)) return { error: "Invalid billing month." };
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.markBillPaid(billId, period);
   } catch (error) {
     return { error: storeError(error) };
@@ -57,10 +57,10 @@ export async function markBillPaidAction(billId: string, period: string): Promis
 
 /** Reverses a bill payment for a YYYY-MM period and removes the linked expense. */
 export async function undoBillPaidAction(billId: string, period: string): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   if (!isValidMonth(period)) return { error: "Invalid billing month." };
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.undoBillPaid(billId, period);
   } catch (error) {
     return { error: storeError(error) };

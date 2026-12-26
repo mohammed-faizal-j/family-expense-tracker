@@ -46,7 +46,7 @@ export default function SettingsPage() {
 
 async function SettingsContent() {
   const user = await requireHousehold();
-  const store = await createStore();
+  const store = await createStore(user);
   const [household, members, categories, expenses, incomes, bills, budgets] = await Promise.all([
     store.getHousehold(),
     store.listMembers(),

@@ -16,9 +16,9 @@ export async function saveCategoryAction(
   const result = validateCategoryForm(formData);
   if (!result.values) return { fieldErrors: result.fieldErrors };
 
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     if (id) await store.updateCategory(id, result.values);
     else await store.createCategory(result.values);
   } catch (error) {
@@ -29,9 +29,9 @@ export async function saveCategoryAction(
 }
 
 export async function deleteCategoryAction(id: string): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.deleteCategory(id);
   } catch (error) {
     return { error: storeError(error) };

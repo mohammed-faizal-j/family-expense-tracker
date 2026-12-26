@@ -28,9 +28,12 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  // Touching getUser() is what makes @supabase/ssr refresh an expired token
-  // and write the new cookies onto the response. Do not remove.
-  await supabase.auth.getUser();
+  // getClaims() reads the session first, which makes @supabase/ssr refresh an
+  // expiring token and write the new cookies onto the response. The token is
+  // then verified locally against the project's cached JWKS (asymmetric keys)
+  // instead of paying for an Auth server round trip on every request. Do not
+  // remove: this is what keeps the session fresh for Server Components.
+  await supabase.auth.getClaims();
 
   return response;
 }

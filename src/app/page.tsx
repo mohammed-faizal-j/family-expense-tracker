@@ -14,6 +14,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
+import { BrandLockup, BrandMark } from "@/components/brand/Logo";
 import { DonutChart } from "@/components/charts/DonutChart";
 import { buttonClass } from "@/components/ui/button-styles";
 
@@ -88,25 +89,15 @@ const DONUT_SLICES = [
   { label: "Everything else", value: 10, color: "#b7ae9d" },
 ];
 
-function BrandMark({ light = false }: { light?: boolean }) {
+function BrandLink() {
   return (
     <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Expense Tracker home">
-      <span className="grid size-10 place-items-center rounded-2xl bg-[#14382c] font-display text-[25px] font-bold leading-none text-saffron shadow-[0_8px_20px_-8px_rgba(20,56,44,0.55)]">
-        ₹
-      </span>
+      <BrandMark className="h-11 w-auto sm:h-12" preload />
       <span className="flex flex-col leading-none">
-        <span
-          className={`whitespace-nowrap font-display text-[19px] font-semibold tracking-[-0.02em] sm:text-[22px] ${
-            light ? "text-[#fbf6ea]" : "text-ink"
-          }`}
-        >
+        <span className="whitespace-nowrap font-display text-[19px] font-semibold tracking-[-0.02em] text-ink sm:text-[22px]">
           Expense Tracker
         </span>
-        <span
-          className={`mt-1 text-[10px] font-bold uppercase tracking-[0.24em] ${
-            light ? "text-[#c8d3c9]/60" : "text-ink-soft/70"
-          }`}
-        >
+        <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft/70">
           Family ledger
         </span>
       </span>
@@ -133,7 +124,7 @@ export default function LandingPage() {
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
         <div className="mx-auto flex h-[72px] w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <BrandMark />
+          <BrandLink />
           <nav className="hidden items-center gap-7 text-sm font-semibold text-ink-soft md:flex" aria-label="Landing">
             <a href="#features" className="transition hover:text-ink">
               Features
@@ -499,9 +490,11 @@ export default function LandingPage() {
 
       {/* ------------------------------------------------------------- footer */}
       <footer className="border-t border-line/70">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <BrandMark />
-          <p className="text-xs leading-5 text-ink-soft">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <Link href="/" className="shrink-0" aria-label="Expense Tracker home">
+            <BrandLockup className="h-24 w-auto sm:h-28" alt="" />
+          </Link>
+          <p className="max-w-md text-xs leading-5 text-ink-soft">
             A warm family ledger — rupees in, clarity out. Runs locally with SQLite, or in the cloud
             with Supabase.
           </p>

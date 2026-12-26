@@ -33,7 +33,7 @@ async function BillsContent({ searchParams }: BillsPageProps) {
   const params = await searchParams;
   const month = currentMonth();
   const today = todayISO();
-  const store = await createStore();
+  const store = await createStore(user);
   const [bills, categories] = await Promise.all([store.listBills(), store.listCategories()]);
 
   return (

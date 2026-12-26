@@ -28,10 +28,10 @@ export default function BudgetsPage({ searchParams }: BudgetsPageProps) {
 }
 
 async function BudgetsContent({ searchParams }: BudgetsPageProps) {
-  await requireHousehold();
+  const user = await requireHousehold();
   const params = await searchParams;
   const month = resolveMonth(params.month);
-  const store = await createStore();
+  const store = await createStore(user);
   const [categories, budgets, monthExpenses] = await Promise.all([
     store.listCategories(),
     store.listBudgets(),

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Check, ShieldCheck, Sparkles } from "lucide-react";
+import { BrandLockup, BrandMark } from "@/components/brand/Logo";
 
 interface AuthShellProps {
   title: string;
@@ -34,13 +35,12 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
           className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"
         />
 
-        <Link href="/" className="relative inline-flex items-center gap-2.5" aria-label="Expense Tracker home">
-          <span className="grid size-10 place-items-center rounded-2xl bg-saffron font-display text-[26px] font-bold leading-none text-[#1b2b24]">
-            ₹
-          </span>
-          <span className="whitespace-nowrap font-display text-[24px] font-semibold tracking-[-0.02em] text-[#fbf6ea]">
-            Expense Tracker
-          </span>
+        <Link
+          href="/"
+          aria-label="Expense Tracker home"
+          className="relative inline-flex w-fit rounded-[28px] bg-[#fffdf8] px-4 pb-3.5 pt-4 shadow-[0_28px_60px_-32px_rgba(0,0,0,0.8)] ring-1 ring-white/20 transition duration-200 hover:-translate-y-0.5"
+        >
+          <BrandLockup className="h-32 w-auto" preload alt="" />
         </Link>
 
         <div className="relative my-10 max-w-md">
@@ -86,9 +86,7 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
         />
         <div className="flex items-center justify-between lg:hidden">
           <Link href="/" className="inline-flex items-center gap-2" aria-label="Expense Tracker home">
-            <span className="grid size-9 place-items-center rounded-xl bg-[#14382c] font-display text-[22px] font-bold leading-none text-saffron">
-              ₹
-            </span>
+            <BrandMark className="h-10 w-auto" preload />
             <span className="whitespace-nowrap font-display text-[20px] font-semibold tracking-tight text-ink">
               Expense Tracker
             </span>

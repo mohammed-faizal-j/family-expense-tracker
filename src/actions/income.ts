@@ -18,7 +18,7 @@ export async function saveIncomeAction(
 
   const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     const values = result.values;
     const input = {
       amountPaise: values.amountPaise,
@@ -37,9 +37,9 @@ export async function saveIncomeAction(
 }
 
 export async function deleteIncomeAction(id: string): Promise<ActionResult> {
-  await requireHousehold();
+  const user = await requireHousehold();
   try {
-    const store = await createStore();
+    const store = await createStore(user);
     await store.deleteIncome(id);
   } catch (error) {
     return { error: storeError(error) };

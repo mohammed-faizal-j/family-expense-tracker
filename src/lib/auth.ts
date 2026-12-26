@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import type { AuthUser, HouseholdUser } from "./types";
@@ -27,7 +28,13 @@ interface SupabaseProfileRow {
   household: { name: string } | { name: string }[] | null;
 }
 
-export async function getAuthUser(): Promise<AuthUser | null> {
+/**
+ * Memoized per render pass with React.cache, so the app layout, the page and
+ * any other server component on the same request share one session check and
+ * one profile lookup. Server Actions are not render passes, so there it runs
+ * normally and actions pass the returned user to the store.
+ */
+export const getAuthUser = cache(async (): Promise<AuthUser | null> => {
   if (!isSupabaseConfigured()) return getLocalSessionUser();
 
   // Supabase's client reads the clock (session expiry) right after `cookies()`.
@@ -37,27 +44,32 @@ export async function getAuthUser(): Promise<AuthUser | null> {
   await io();
 
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
+  // getClaims() reads the session (refreshing it when near expiry) and
+  // verifies the access token locally against the project's cached JWKS when
+  // it is signed asymmetrically. Symmetric keys fall back to an Auth server
+  // check inside the SDK, so this stays correct for every project.
+  const { data: claimsData, error } = await supabase.auth.getClaims();
+  const claims = claimsData?.claims;
+  const userId = typeof claims?.sub === "string" ? claims.sub : null;
+  if (error || !userId) return null;
+  const email = typeof claims?.email === "string" ? claims.email : "";
 
   const { data } = await supabase
     .from("profiles")
     .select("full_name, household_id, role, household:households(name)")
-    .eq("id", user.id)
+    .eq("id", userId)
     .maybeSingle();
   const profile = data as unknown as SupabaseProfileRow | null;
   const household = firstRelation(profile?.household);
   return {
-    id: user.id,
-    email: user.email ?? "",
-    fullName: profile?.full_name?.trim() || user.email?.split("@")[0] || "Member",
+    id: userId,
+    email,
+    fullName: profile?.full_name?.trim() || email.split("@")[0] || "Member",
     householdId: profile?.household_id ?? null,
     role: profile?.role === "admin" ? "admin" : "member",
     householdName: household?.name ?? null,
   };
-}
+});
 
 /** For pages and actions that need a signed-in user; sends guests to /login. */
 export async function requireUser(): Promise<AuthUser> {

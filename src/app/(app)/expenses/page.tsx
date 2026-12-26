@@ -35,7 +35,7 @@ async function ExpensesContent({ searchParams }: ExpensesPageProps) {
   const month = resolveMonth(params.month);
   const thisMonth = currentMonth();
   const isCurrent = month === thisMonth;
-  const store = await createStore();
+  const store = await createStore(user);
   const [categories, members, expenses] = await Promise.all([
     store.listCategories(),
     store.listMembers(),

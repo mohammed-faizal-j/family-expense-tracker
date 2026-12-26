@@ -176,14 +176,15 @@ Expense Tracker is a progressive web app. Any HTTPS deployment (including Vercel
   (or use the browser menu → **Install app**). App shortcuts appear on long-press (Add expense,
   Dashboard, Bills, Reports).
 - **iPhone / iPad:** open the site in Safari → **Share** → **Add to Home Screen**.
-- The installed app launches in its own standalone window with the ₹ app icon and the warm paper
-  theme colour.
+- The installed app launches in its own standalone window with the green Expense Tracker leaf icon
+  and the warm paper theme colour.
 
 How it works:
 
 - [`src/app/manifest.ts`](src/app/manifest.ts) serves the web app manifest at
-  `/manifest.webmanifest` (name, icons, colours, shortcuts); icons live in `public/icons/` and
-  `src/app/apple-icon.png` is the 180px Apple touch icon.
+  `/manifest.webmanifest` (name, icons, colours, shortcuts); icons live in `public/icons/` (built
+  from the supplied logo's leaf mark) and `src/app/icon.png` + `src/app/apple-icon.png` are the
+  favicon and 180px Apple touch icon.
 - [`public/sw.js`](public/sw.js) is the service worker, registered by
   `src/components/pwa/PwaManager.tsx` in production builds only. It precaches
   `public/offline.html` + the app icons and caches `/_next/static/*` assets and icons cache-first.
@@ -231,6 +232,7 @@ src/
     apple-icon.png    Apple touch icon (180px)
     error.tsx, not-found.tsx, globals.css, layout.tsx (mounts PwaManager)
   components/
+    brand/            Logo primitives (BrandMark, BrandLockup, BrandTile) for the supplied artwork
     ui/               Buttons, modal, forms, toasts, month switcher, copy button
     layout/           AppShell, PageHeader, StatCard, EmptyState, skeletons
     charts/           DonutChart, CategoryDonut, CashflowBars, MemberSpend
@@ -254,8 +256,9 @@ src/
     supabase/server.ts  Supabase server client + isSupabaseConfigured()
   proxy.ts            Refreshes Supabase auth cookies when configured (skips PWA files)
 public/
+  brand/              Transparent logo exports: logo-lockup.png (mark + wordmark) and logo-mark.png
   sw.js               Service worker (offline fallback + static asset cache)
-  offline.html        Branded offline screen
+  offline.html        Branded offline screen (lockup embedded so it works with no network)
   icons/              PWA PNG icons (192, 512, maskable 512, shortcut 96)
 supabase/schema.sql   Tables, RLS, triggers and RPCs for Supabase mode
 ```
@@ -279,5 +282,15 @@ supabase/schema.sql   Tables, RLS, triggers and RPCs for Supabase mode
 - Auth-dependent pages are wrapped in `<Suspense>` so the static shell can be prerendered while
   household data streams in (required by `cacheComponents: true`); mutations call `refresh()` from
   `next/cache` so the current route re-renders with fresh data.
+- Brand artwork: `src/components/brand/Logo.tsx` renders the transparent PNGs in `public/brand/`
+  (unoptimized, since they are tiny pre-sized exports from the original logo). Dark surfaces
+  (sidebar, sign-in showcase) place the artwork on a warm cream tile so the black figure keeps its
+  contrast. PWA, favicon and Apple icons are generated from the leaf mark.
+- Speed: in Supabase mode `src/proxy.ts` and `getAuthUser()` verify access tokens locally against
+  the project's cached JWKS via `supabase.auth.getClaims()` (symmetric-key projects fall back to an
+  Auth server check inside the SDK). `getAuthUser` is memoized per render with `React.cache`, so the
+  app layout, page and store share one session + profile lookup. Server Actions pass the user from
+  `requireHousehold()` into `createStore(actor)`, and the Supabase store batches independent checks
+  and writes in parallel instead of one request after another.
 - Accessible dialogs (focus trap, Escape to close, body scroll lock) and toast feedback for every
   action.

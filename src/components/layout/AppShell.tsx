@@ -19,6 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { signOutAction } from "@/actions/auth";
+import { BrandMark, BrandTile } from "@/components/brand/Logo";
 import { avatarTone, initials } from "@/lib/format";
 import type { Role } from "@/lib/types";
 import { SubmitButton } from "@/components/ui/SubmitButton";
@@ -75,10 +76,8 @@ export function AppShell({ user, children }: { user: AppShellUser; children: Rea
           className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-[#2f7d5e]/25 blur-3xl"
         />
         <div className="relative px-6 pb-6 pt-7">
-          <Link href="/dashboard" className="group inline-flex items-center gap-2.5">
-            <span className="grid size-10 place-items-center rounded-2xl bg-saffron font-display text-[26px] font-bold leading-none text-[#1b2b24] shadow-[0_8px_20px_rgba(0,0,0,0.28)] transition group-hover:rotate-[-4deg]">
-              ₹
-            </span>
+          <Link href="/dashboard" className="group inline-flex items-center gap-3">
+            <BrandTile className="size-12 transition duration-200 group-hover:-rotate-2" preload />
             <span>
               <span className="block whitespace-nowrap font-display text-[20px] font-semibold leading-none tracking-[-0.02em] text-[#fbf6ea]">
                 Expense Tracker
@@ -176,11 +175,9 @@ export function AppShell({ user, children }: { user: AppShellUser; children: Rea
           className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-line/70 bg-paper/85 px-4 pb-3 backdrop-blur-md lg:hidden"
           style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top))" }}
         >
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-xl bg-[#14382c] font-display text-lg font-bold leading-none text-saffron">
-              ₹
-            </span>
-            <span className="whitespace-nowrap font-display text-[20px] font-semibold tracking-tight text-ink">
+          <Link href="/dashboard" className="flex items-center gap-2" aria-label="Expense Tracker dashboard">
+            <BrandMark className="h-10 w-auto" preload />
+            <span className="whitespace-nowrap font-display text-[19px] font-semibold tracking-tight text-ink sm:text-[20px]">
               Expense Tracker
             </span>
           </Link>
