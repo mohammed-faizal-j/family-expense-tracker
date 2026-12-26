@@ -5,484 +5,722 @@ import {
   CalendarClock,
   ChartPie,
   Check,
+  Crown,
   HandCoins,
   IndianRupee,
   PiggyBank,
-  ShieldCheck,
-  Sparkles,
   Users,
-  Wallet,
-  type LucideIcon,
 } from "lucide-react";
-import { BrandLockup, BrandMark } from "@/components/brand/Logo";
-import { DonutChart } from "@/components/charts/DonutChart";
+import { BrandLockup, BrandMark, BrandTile } from "@/components/brand/Logo";
 import { buttonClass } from "@/components/ui/button-styles";
 
 export const metadata: Metadata = {
-  title: "Expense Tracker — Family expense tracker",
+  title: "Expense Tracker — The family ledger for Indian households",
   description:
     "A warm, simple ledger for the whole family: track expenses and income in rupees, set monthly budgets, and never miss a recurring bill.",
 };
 
-const FEATURES: Array<{ icon: LucideIcon; title: string; body: string; tint: string }> = [
-  {
-    icon: Users,
-    title: "Family logins, clear roles",
-    body: "Everyone signs in for themselves, so each expense shows who paid. Admins can rename the household, change roles and invite or remove members.",
-    tint: "bg-forest/[0.08] text-forest",
-  },
-  {
-    icon: PiggyBank,
-    title: "Budgets that keep up",
-    body: "Set a monthly limit for each category. Colour-coded progress bars nudge you at 85% and flag overspending before the month ends.",
-    tint: "bg-[#fbf1df] text-[#a56b17]",
-  },
-  {
-    icon: CalendarClock,
-    title: "Recurring bills, never late",
-    body: "Rent, Wi-Fi, electricity, mobile recharge. See what’s due and mark it paid in a tap — it’s recorded as an expense automatically.",
-    tint: "bg-sky-50 text-sky-600",
-  },
-  {
-    icon: HandCoins,
-    title: "Income from every source",
-    body: "Salaries, tuition, rent or freelance work. Track money coming in alongside money going out, per member and per month.",
-    tint: "bg-emerald-50 text-emerald-600",
-  },
-  {
-    icon: ChartPie,
-    title: "Reports worth reading",
-    body: "Six-month cashflow, a category donut, member-by-member spending and the month’s biggest expenses — all on one calm page.",
-    tint: "bg-violet-50 text-violet-600",
-  },
-  {
-    icon: IndianRupee,
-    title: "Rupees, done properly",
-    body: "Indian digit grouping (₹1,23,456), paise-accurate totals, and “today” always follows Asia/Kolkata for months and bill due dates.",
-    tint: "bg-rose-50 text-rose-600",
-  },
+const TICKER_ITEMS = [
+  "Groceries ₹2,480 tagged to Ananya",
+  "House rent marked paid",
+  "Electricity bill due in 3 days",
+  "51% of income saved this month",
+  "Dinner out ₹1,800 from Dining Out",
+  "Budgets checked before payday",
+  "Works offline as an installed app",
 ];
 
 const STEPS = [
   {
-    n: "01",
     title: "Create your household",
-    body: "Sign up in seconds and name your home. You become the first admin and get 11 ready-made categories to start with.",
+    body: "Sign up in seconds, name your home, and become the first admin. Eleven ready-made categories — from Groceries to Rent — are waiting inside.",
   },
   {
-    n: "02",
     title: "Invite the family",
-    body: "Share your invite code. Each member creates their own account and joins the same household with one code.",
+    body: "Share your invite code. Everyone creates their own login and joins the same household with that one code, instead of keeping separate spreadsheets.",
   },
   {
-    n: "03",
     title: "Log, budget, relax",
-    body: "Add expenses and income, set budgets, add recurring bills. The dashboard and reports update as you go.",
+    body: "Add expenses and income, set monthly budgets, add recurring bills. The dashboard and reports update as you go, and the app installs on your phone’s home screen.",
   },
 ];
 
-const DONUT_SLICES = [
-  { label: "Groceries", value: 34, color: "#16a34a" },
-  { label: "Rent", value: 28, color: "#6366f1" },
-  { label: "Dining Out", value: 15, color: "#f97316" },
-  { label: "Transport", value: 13, color: "#0ea5e9" },
-  { label: "Everything else", value: 10, color: "#b7ae9d" },
+const MONTH_BARS = [
+  { label: "Jul", height: 44, strong: false },
+  { label: "Aug", height: 58, strong: false },
+  { label: "Sep", height: 50, strong: false },
+  { label: "Oct", height: 68, strong: false },
+  { label: "Nov", height: 100, strong: false, accent: true },
+  { label: "Dec", height: 82, strong: true },
 ];
 
-function BrandLink() {
+function NavBrand() {
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Expense Tracker home">
-      <BrandMark className="h-11 w-auto sm:h-12" preload />
-      <span className="flex flex-col leading-none">
-        <span className="whitespace-nowrap font-display text-[19px] font-semibold tracking-[-0.02em] text-ink sm:text-[22px]">
-          Expense Tracker
-        </span>
-        <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft/70">
-          Family ledger
-        </span>
+    <Link href="/" className="flex min-w-0 items-center gap-2" aria-label="Expense Tracker home">
+      <BrandMark className="h-8 w-auto shrink-0 sm:h-10" preload />
+      <span className="truncate whitespace-nowrap font-display text-[17px] font-semibold tracking-[-0.02em] text-ink sm:text-[20px]">
+        Expense Tracker
       </span>
     </Link>
   );
 }
 
-export default function LandingPage() {
+function PreviewLedger() {
   return (
-    <div className="relative overflow-hidden">
-      {/* ambient background */}
+    <div className="relative mx-auto w-full max-w-[420px] sm:max-w-[460px] lg:max-w-none">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[radial-gradient(60%_60%_at_78%_10%,rgba(232,163,61,0.2),transparent_65%),radial-gradient(50%_50%_at_10%_0%,rgba(15,107,79,0.13),transparent_60%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="bg-grid-soft pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+        className="pointer-events-none absolute -inset-8 -z-10 rounded-[48px] bg-[radial-gradient(70%_70%_at_55%_35%,rgba(232,163,61,0.32),transparent_72%)] blur-2xl"
       />
 
-      {/* ------------------------------------------------------------ nav */}
+      {/* floating receipts / status tickets (tablet and up) */}
+      <div className="absolute -right-3 -top-5 z-20 hidden rotate-[4deg] items-center gap-2 rounded-2xl bg-[#fffdf8] px-3.5 py-2.5 text-xs font-semibold text-ink shadow-[0_22px_45px_-18px_rgba(0,0,0,0.55)] sm:flex lg:-right-5">
+        <span className="grid size-7 place-items-center rounded-full bg-[#e3f3ea] text-[#0f6b4f]">
+          <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
+        </span>
+        House rent marked paid
+      </div>
+      <div className="absolute -bottom-6 -left-4 z-20 hidden w-[196px] rotate-[-4deg] rounded-2xl bg-saffron p-4 text-[#22190a] shadow-[0_24px_45px_-18px_rgba(0,0,0,0.6)] sm:block lg:-left-8">
+        <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#4b360d]">
+          <span>Groceries budget</span>
+          <span>72%</span>
+        </div>
+        <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-[#22190a]/15">
+          <div className="h-full w-[72%] rounded-full bg-[#14382c]" />
+        </div>
+        <p className="mt-2 text-xs font-medium text-[#3a2a0c]">₹6,480 of ₹9,000 used</p>
+      </div>
+
+      {/* the ledger sheet */}
+      <div className="relative rounded-[28px] bg-[#fffdf8] p-4 text-ink shadow-[0_44px_90px_-32px_rgba(0,0,0,0.72)] sm:p-5 lg:rotate-[1.2deg]">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft/70">
+              December 2026
+            </p>
+            <p className="mt-1 font-display text-[21px] font-semibold leading-tight tracking-tight text-ink sm:text-[23px]">
+              Sharma family ledger
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#e3f3ea] px-2.5 py-1 text-[11px] font-bold text-[#0f6b4f]">
+            <span className="size-1.5 rounded-full bg-[#0f6b4f]" aria-hidden="true" />
+            On track
+          </span>
+        </div>
+
+        <dl className="mt-5 space-y-2.5 border-t border-dashed border-line pt-4 text-[13px]">
+          <div className="flex items-center justify-between gap-3">
+            <dt className="text-ink-soft">Income</dt>
+            <dd className="font-semibold tabular-nums text-ink">₹87,000</dd>
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <dt className="text-ink-soft">Spent</dt>
+            <dd className="font-semibold tabular-nums text-ink">₹42,300</dd>
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <dt className="text-ink-soft">Bills paid</dt>
+            <dd className="font-semibold tabular-nums text-ink">4 of 5</dd>
+          </div>
+        </dl>
+
+        <div className="mt-4 rounded-2xl bg-[#f4efe3] p-3.5 sm:p-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft">
+            Left this month
+          </p>
+          <div className="mt-1.5 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+            <p className="font-display text-[34px] font-semibold leading-none tracking-tight tabular-nums text-ink sm:text-[38px]">
+              ₹44,700
+            </p>
+            <span className="pb-1 text-xs font-bold text-[#0f6b4f]">51% saved</span>
+          </div>
+          <div className="mt-3.5 flex h-2 overflow-hidden rounded-full bg-white">
+            <div className="h-full w-[49%] bg-[#14382c]" />
+            <div className="h-full w-[51%] bg-saffron" />
+          </div>
+          <div className="mt-2 flex items-center justify-between text-[10.5px] font-semibold text-ink-soft">
+            <span>Spent</span>
+            <span>Saved</span>
+          </div>
+        </div>
+
+        <div className="mt-5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[13px] font-bold text-ink">Latest entries</p>
+            <span className="text-[11px] font-semibold text-ink-soft">This week</span>
+          </div>
+          <ul className="mt-2 space-y-1">
+            <li className="flex items-center gap-2.5 rounded-xl px-1 py-1.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#e8f3ea] text-[15px]" aria-hidden="true">
+                🛒
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] font-semibold text-ink">Weekly groceries</span>
+                <span className="block truncate text-[11px] text-ink-soft">Ananya · Groceries</span>
+              </span>
+              <span className="shrink-0 text-[13px] font-bold tabular-nums text-ink">₹2,480</span>
+            </li>
+            <li className="flex items-center gap-2.5 rounded-xl px-1 py-1.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#e8eef6] text-[15px]" aria-hidden="true">
+                ⛽
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] font-semibold text-ink">Petrol</span>
+                <span className="block truncate text-[11px] text-ink-soft">Rahul · Transport</span>
+              </span>
+              <span className="shrink-0 text-[13px] font-bold tabular-nums text-ink">₹1,500</span>
+            </li>
+            <li className="flex items-center gap-2.5 rounded-xl px-1 py-1.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#fbf1df] text-[15px]" aria-hidden="true">
+                💡
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] font-semibold text-ink">Electricity bill</span>
+                <span className="block truncate text-[11px] text-ink-soft">Paid from Utilities</span>
+              </span>
+              <span className="shrink-0 text-[13px] font-bold tabular-nums text-ink">₹1,850</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Ticker() {
+  return (
+    <section
+      aria-label="A peek at everyday entries"
+      className="marquee relative mt-7 overflow-hidden border-y border-[#14382c]/10 bg-saffron py-3 text-[#22190a] sm:mt-10"
+    >
+      <div className="animate-marquee flex w-max items-center">
+        {[0, 1].map((copy) => (
+          <ul
+            key={copy}
+            className="flex shrink-0 items-center"
+            aria-hidden={copy === 1 ? true : undefined}
+          >
+            {TICKER_ITEMS.map((item) => (
+              <li
+                key={item}
+                className="flex items-center gap-3 whitespace-nowrap px-5 text-[13px] font-semibold sm:text-sm"
+              >
+                <span className="size-1.5 rounded-full bg-[#14382c]" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function LandingPage() {
+  return (
+    <div className="relative overflow-x-clip bg-paper">
+      {/* ------------------------------------------------------------- nav */}
       <header
-        className="sticky top-0 z-50 border-b border-line/60 bg-paper/80 backdrop-blur-md"
-        style={{ paddingTop: "env(safe-area-inset-top)" }}
+        className="sticky top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
+        style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top))" }}
       >
-        <div className="mx-auto flex h-[72px] w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <BrandLink />
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-ink-soft md:flex" aria-label="Landing">
-            <a href="#features" className="transition hover:text-ink">
+        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 rounded-full border border-ink/[0.07] bg-cream/85 pl-3 pr-1.5 shadow-[0_18px_44px_-28px_rgba(20,56,44,0.55)] backdrop-blur-xl sm:h-16 sm:gap-3 sm:pl-4 sm:pr-2">
+          <NavBrand />
+          <nav
+            className="hidden items-center gap-0.5 rounded-full bg-paper/80 p-1 text-sm font-semibold text-ink-soft md:flex"
+            aria-label="Landing"
+          >
+            <a href="#features" className="rounded-full px-3.5 py-1.5 transition hover:bg-cream hover:text-ink">
               Features
             </a>
-            <a href="#how" className="transition hover:text-ink">
+            <a href="#how" className="rounded-full px-3.5 py-1.5 transition hover:bg-cream hover:text-ink">
               How it works
             </a>
-            <a href="#start" className="transition hover:text-ink">
+            <a href="#start" className="rounded-full px-3.5 py-1.5 transition hover:bg-cream hover:text-ink">
               Get started
             </a>
           </nav>
-          <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-flex">
-              <Link href="/login" className={buttonClass("ghost", "sm", "px-3.5")}>
-                Sign in
-              </Link>
-            </span>
-            <Link href="/signup" className={buttonClass("primary", "sm", "px-4")}>
-              Get started
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <Link
+              href="/login"
+              className="hidden rounded-full px-3.5 py-2 text-sm font-semibold text-ink-soft transition hover:text-ink min-[460px]:inline-flex"
+            >
+              Sign in
+            </Link>
+            <Link
+              href="/signup"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-forest px-4 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,107,79,0.8)] transition hover:bg-[#0c5a42] active:scale-[0.98] sm:h-11 sm:px-5"
+            >
+              <span className="sm:hidden">Sign up</span>
+              <span className="hidden sm:inline">Create account</span>
             </Link>
           </div>
         </div>
       </header>
 
       {/* ----------------------------------------------------------- hero */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-14 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:pb-24 lg:pt-20">
-        <div className="animate-rise">
-          <p className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/70 px-3.5 py-1.5 text-xs font-bold text-forest shadow-[0_1px_2px_rgba(28,42,36,0.04)]">
-            <Sparkles className="size-3.5 text-saffron" aria-hidden="true" />
-            Built for Indian households
-          </p>
-          <h1 className="mt-5 font-display text-[44px] font-semibold leading-[1.03] tracking-[-0.025em] text-ink sm:text-[58px] lg:text-[64px]">
-            Every family rupee,
-            <br />
-            finally in{" "}
-            <span className="relative inline-block whitespace-nowrap text-forest">
-              one place.
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 14"
-                preserveAspectRatio="none"
-                className="absolute -bottom-1.5 left-0 h-3 w-full text-saffron"
-              >
-                <path
-                  d="M3 10 C 50 2, 150 2, 217 8"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </h1>
-          <p className="mt-6 max-w-xl text-[16px] leading-7 text-ink-soft sm:text-[17px]">
-            Expense Tracker is a warm, simple ledger for the whole family. Log who spent what, track income,
-            set monthly budgets, and never miss a recurring bill — all in rupees, all in one calm
-            dashboard.
-          </p>
+      <section className="mx-auto w-full max-w-[1240px] px-3 pt-4 sm:px-6 sm:pt-6">
+        <div className="relative overflow-hidden rounded-[32px] bg-[#0f2f25] text-[#f8f3e6] sm:rounded-[44px]">
+          <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-28 size-[520px] rounded-full bg-[radial-gradient(circle,rgba(232,163,61,0.34),transparent_66%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-40 -left-24 size-[420px] rounded-full bg-[#2f7d5e]/35 blur-3xl"
+          />
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/signup" className={buttonClass("primary", "lg", "px-6")}>
+          <div className="relative grid gap-12 px-5 pb-14 pt-11 sm:px-10 sm:pb-16 sm:pt-14 lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-14 lg:pb-20 lg:pt-16 xl:gap-10">
+            <div className="min-w-0 lg:col-span-7">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] py-1.5 pl-2 pr-3.5 text-[12.5px] font-medium text-[#e9e2d0]">
+                <span
+                  className="grid size-6 place-items-center rounded-full bg-saffron text-[13px] font-bold text-[#2a1c05]"
+                  aria-hidden="true"
+                >
+                  ₹
+                </span>
+                Made in India, for Indian households
+              </p>
+
+              <h1 className="mt-6 font-display text-[38px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#fbf6ea] min-[380px]:text-[44px] sm:text-[60px] lg:text-[56px] xl:text-[66px]">
+                <span className="block">Every rupee</span>
+                <span className="block">in the house,</span>
+                <span className="mt-1.5 inline-block rounded-[0.2em] bg-saffron px-3 pb-1.5 pt-0.5 text-[#1d2420] sm:mt-2 sm:px-4">
+                  one page.
+                </span>
+              </h1>
+
+              <p className="mt-7 max-w-[34rem] text-[15.5px] leading-7 text-[#d6dfd4]/85 sm:text-[17px] sm:leading-8">
+                Expense Tracker is the shared ledger for everything between payday and month-end.
+                Log who spent what, plan monthly budgets, track income from every source, and let
+                recurring bills remind you before they are due.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link href="/signup" className={buttonClass("saffron", "lg", "group px-6")}>
+                  Create your account
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.04] px-6 text-[15px] font-semibold text-[#f4eee0] transition hover:bg-white/[0.1] active:scale-[0.98]"
+                >
+                  I already have an account
+                </Link>
+              </div>
+
+              <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2.5 text-[13px] font-medium text-[#dfe6db]/80">
+                {["Free to run locally", "No bank linking needed", "Everyone gets their own login"].map(
+                  (item) => (
+                    <li key={item} className="inline-flex items-center gap-2">
+                      <span className="grid size-5 place-items-center rounded-full bg-white/10 text-[#f6c56b]">
+                        <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+                      </span>
+                      {item}
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+
+            <div className="min-w-0 lg:col-span-5">
+              <PreviewLedger />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Ticker />
+
+      {/* ------------------------------------------------------- features bento */}
+      <section
+        id="features"
+        className="mx-auto w-full max-w-[1240px] scroll-mt-28 px-4 py-16 sm:px-6 sm:py-20 lg:py-24"
+      >
+        <div className="grid gap-5 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <p className="inline-flex items-center gap-2.5 text-[13px] font-bold text-[#0f6b4f]">
+              <span className="h-px w-6 bg-[#0f6b4f]/45" aria-hidden="true" />
+              What’s inside
+            </p>
+            <h2 className="mt-3 font-display text-[34px] font-semibold leading-[1.04] tracking-[-0.025em] text-ink sm:text-[46px]">
+              Built for the way a family actually spends.
+            </h2>
+          </div>
+          <p className="text-[15px] leading-7 text-ink-soft md:col-span-5 md:pb-1.5">
+            Six things, done properly: who paid, what it was for, what is left for the month, and
+            which bill is next. Nothing else competing for attention.
+          </p>
+        </div>
+
+        <div className="mt-9 grid gap-3.5 sm:gap-4 lg:grid-cols-12">
+          {/* family logins + roles */}
+          <article className="relative overflow-hidden rounded-[32px] bg-[#14382c] p-6 text-[#f8f3e6] sm:p-8 lg:col-span-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-24 size-64 rounded-full bg-[#2f7d5e]/35 blur-3xl"
+            />
+            <div className="relative flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
+              <div className="min-w-0 max-w-md">
+                <span className="inline-grid size-11 place-items-center rounded-2xl bg-white/10 text-[#f6d78c]">
+                  <Users className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 font-display text-[28px] font-semibold leading-[1.1] tracking-tight sm:text-[32px]">
+                  Everyone gets their own seat at the table.
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-[#d6dfd4]/80">
+                  Each family member signs in for themselves, so every expense shows who paid.
+                  Admins can invite with a code, switch roles, and remove members who have moved
+                  out — all from one place.
+                </p>
+              </div>
+
+              <div className="w-full shrink-0 rounded-[24px] border border-white/10 bg-white/[0.05] p-3 md:w-[236px]">
+                <ul className="space-y-1.5">
+                  <li className="flex items-center gap-2.5 rounded-xl bg-white/[0.06] px-2.5 py-2">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f6d78c] text-[11px] font-bold text-[#2a1c05]">
+                      MK
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#fbf6ea]">
+                      Mohammed K.
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-saffron/20 px-2 py-0.5 text-[10px] font-bold text-[#f6d78c]">
+                      <Crown className="size-2.5" aria-hidden="true" />
+                      Admin
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2.5 rounded-xl px-2.5 py-2">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#bfe3d0] text-[11px] font-bold text-[#123326]">
+                      AJ
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#e9efe8]">
+                      Ayesha J.
+                    </span>
+                    <span className="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-[#d6dfd4]/80">
+                      Member
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2.5 rounded-xl px-2.5 py-2">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f4c7b8] text-[11px] font-bold text-[#4a1f12]">
+                      RI
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#e9efe8]">
+                      Rahul I.
+                    </span>
+                    <span className="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-[#d6dfd4]/80">
+                      Member
+                    </span>
+                  </li>
+                </ul>
+                <div className="mt-2.5 flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/15 px-3 py-2.5 text-xs font-semibold text-[#d6dfd4]/75">
+                  + Invite with a code
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* income */}
+          <article className="relative flex h-full flex-col overflow-hidden rounded-[32px] bg-saffron p-6 text-[#22190a] sm:p-8 lg:col-span-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-20 -right-16 size-56 rounded-full bg-white/25 blur-2xl"
+            />
+            <div className="relative">
+              <span className="inline-grid size-11 place-items-center rounded-2xl bg-[#22190a]/10">
+                <HandCoins className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-display text-[28px] font-semibold leading-[1.1] tracking-tight sm:text-[30px]">
+                Money in, from every source.
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-[#3a2a0c]/85">
+                Salary, tuition, rent or freelance work — recorded beside what goes out, per member
+                and per month.
+              </p>
+            </div>
+            <ul className="relative mt-6 space-y-2">
+              {[
+                ["Monthly salary", "₹75,000"],
+                ["Tuition classes", "₹12,000"],
+                ["Freelance project", "₹6,500"],
+              ].map(([label, amount]) => (
+                <li
+                  key={label}
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-[#fffdf8]/55 px-4 py-2.5"
+                >
+                  <span className="truncate text-[13px] font-semibold">{label}</span>
+                  <span className="shrink-0 font-display text-[17px] font-semibold tabular-nums">
+                    +{amount}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          {/* budgets */}
+          <article className="flex h-full flex-col rounded-[32px] border border-line bg-cream p-6 sm:p-7 lg:col-span-4">
+            <span className="inline-grid size-11 place-items-center rounded-2xl bg-[#fbf1df] text-[#98620f]">
+              <PiggyBank className="size-5" aria-hidden="true" />
+            </span>
+            <h3 className="mt-5 font-display text-[25px] font-semibold leading-snug tracking-tight text-ink">
+              Budgets that nudge before they nag.
+            </h3>
+            <p className="mt-2.5 text-sm leading-6 text-ink-soft">
+              A monthly limit per category, a gentle nudge at 85%, and a clear flag when you cross
+              the line.
+            </p>
+            <div className="mt-6 space-y-3.5">
+              {[
+                { label: "Groceries", value: "72%", pct: 72, bar: "bg-[#14382c]", tone: "text-ink-soft" },
+                { label: "Transport", value: "88%", pct: 88, bar: "bg-saffron", tone: "text-[#98620f]" },
+                { label: "Dining out", value: "Over by ₹240", pct: 100, bar: "bg-rose-500", tone: "text-rose-600" },
+              ].map((row) => (
+                <div key={row.label}>
+                  <div className="flex items-center justify-between gap-2 text-[13px] font-semibold">
+                    <span className="text-ink">{row.label}</span>
+                    <span className={`text-xs font-bold ${row.tone}`}>{row.value}</span>
+                  </div>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-paper-deep">
+                    <div className={`h-full rounded-full ${row.bar}`} style={{ width: `${row.pct}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          {/* bills */}
+          <article className="relative flex h-full flex-col overflow-hidden rounded-[32px] bg-[#14382c] p-6 text-[#f8f3e6] sm:p-7 lg:col-span-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-14 -top-20 size-52 rounded-full bg-[#2f7d5e]/35 blur-3xl"
+            />
+            <div className="relative">
+              <span className="inline-grid size-11 place-items-center rounded-2xl bg-white/10 text-[#f6d78c]">
+                <CalendarClock className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-display text-[25px] font-semibold leading-snug tracking-tight">
+                Bills that remember themselves.
+              </h3>
+              <p className="mt-2.5 text-sm leading-6 text-[#d6dfd4]/80">
+                Rent, Wi-Fi, electricity, recharge. See what’s next, mark it paid in a tap, and it
+                lands in expenses automatically.
+              </p>
+            </div>
+            <ul className="relative mt-6 space-y-2">
+              <li className="flex items-center justify-between gap-2 rounded-2xl bg-white/[0.06] px-3.5 py-2.5">
+                <span className="min-w-0">
+                  <span className="block truncate text-[13px] font-semibold text-[#fbf6ea]">House rent</span>
+                  <span className="block text-[11px] text-[#c8d3c9]/60">₹18,000 · 5th</span>
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#2f7d5e]/40 px-2.5 py-1 text-[11px] font-bold text-[#bfe8d2]">
+                  <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+                  Paid
+                </span>
+              </li>
+              <li className="flex items-center justify-between gap-2 rounded-2xl bg-white/[0.06] px-3.5 py-2.5">
+                <span className="min-w-0">
+                  <span className="block truncate text-[13px] font-semibold text-[#fbf6ea]">Wi-Fi broadband</span>
+                  <span className="block text-[11px] text-[#c8d3c9]/60">₹799 · 15th</span>
+                </span>
+                <span className="inline-flex shrink-0 items-center rounded-full bg-saffron/20 px-2.5 py-1 text-[11px] font-bold text-[#f6d78c]">
+                  Due in 2 days
+                </span>
+              </li>
+              <li className="flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5">
+                <span className="min-w-0">
+                  <span className="block truncate text-[13px] font-semibold text-[#fbf6ea]">Mobile recharge</span>
+                  <span className="block text-[11px] text-[#c8d3c9]/60">₹499 · 20th</span>
+                </span>
+                <span className="inline-flex shrink-0 items-center rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-[#dbe4dc]/80">
+                  Due 28 Dec
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          {/* rupees */}
+          <article className="flex h-full flex-col rounded-[32px] bg-[#f3e7cf] p-6 text-ink sm:p-7 lg:col-span-4">
+            <div className="flex items-start justify-between gap-3">
+              <p className="font-display text-[38px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink sm:text-[42px]">
+                ₹1,23,456
+              </p>
+              <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-white/70 text-ink">
+                <IndianRupee className="size-[18px]" aria-hidden="true" />
+              </span>
+            </div>
+            <p className="mt-1.5 text-xs font-semibold text-ink-soft">
+              Indian digit grouping, not 123,456
+            </p>
+            <h3 className="mt-5 font-display text-[25px] font-semibold leading-snug tracking-tight text-ink">
+              Rupees, written the way India does.
+            </h3>
+            <p className="mt-2.5 text-sm leading-6 text-ink-soft">
+              Paise-accurate totals, and months, dates and bill due days that always follow
+              Asia/Kolkata.
+            </p>
+          </article>
+
+          {/* reports */}
+          <article className="rounded-[32px] border border-line bg-cream p-6 sm:p-8 lg:col-span-12">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="inline-grid size-11 place-items-center rounded-2xl bg-forest/[0.08] text-forest">
+                  <ChartPie className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-display text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">
+                  Reports worth actually reading.
+                </h3>
+                <p className="mt-2.5 text-sm leading-6 text-ink-soft sm:text-[15px]">
+                  Six-month cashflow, a category donut, member-by-member spending and the month’s
+                  biggest expenses — gathered on one calm page when the month ends.
+                </p>
+              </div>
+              <div
+                role="img"
+                aria-label="Sample six-month spending trend, with the latest months at the highest levels"
+                className="w-full shrink-0 rounded-[26px] bg-[#f4efe3] px-5 pb-4 pt-5 lg:max-w-[380px]"
+              >
+                <div className="flex items-center justify-between gap-3 text-[11px] font-bold uppercase tracking-[0.12em] text-ink-soft">
+                  <span>Spending, last 6 months</span>
+                  <span className="text-forest">₹ / month</span>
+                </div>
+                <div className="mt-4 flex items-end gap-2.5 sm:gap-3">
+                  {MONTH_BARS.map((bar) => (
+                    <div key={bar.label} className="flex min-w-0 flex-1 flex-col items-center gap-2">
+                      <div className="flex h-[104px] w-full items-end">
+                        <div
+                          className={`w-full rounded-t-[10px] rounded-b-[4px] ${
+                            bar.accent
+                              ? "bg-saffron"
+                              : bar.strong
+                                ? "bg-forest"
+                                : "bg-[#14382c]/20"
+                          }`}
+                          style={{ height: `${bar.height}%` }}
+                        />
+                      </div>
+                      <span
+                        className={`text-[11px] font-semibold ${
+                          bar.strong || bar.accent ? "text-ink" : "text-ink-soft"
+                        }`}
+                      >
+                        {bar.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- statement band */}
+      <section className="mx-auto w-full max-w-4xl px-5 pb-6 pt-2 text-center sm:pb-10 lg:pb-14">
+        <p className="font-display text-[25px] font-medium leading-[1.28] tracking-[-0.015em] text-ink sm:text-[34px]">
+          No bank linking. No receipt scanning. No spreadsheet formulas to babysit.{" "}
+          <span className="text-[#0f6b4f]">Just the numbers your family talks about each month.</span>
+        </p>
+      </section>
+
+      {/* -------------------------------------------------------- how it works */}
+      <section id="how" className="scroll-mt-28 border-y border-line/70 bg-cream/60">
+        <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
+          <div className="lg:col-span-5">
+            <p className="text-[13px] font-bold text-[#0f6b4f]">Up and running in minutes</p>
+            <h2 className="mt-3 font-display text-[34px] font-semibold leading-[1.04] tracking-[-0.025em] text-ink sm:text-[46px]">
+              Three steps to a calmer month-end.
+            </h2>
+            <p className="mt-4 max-w-md text-[15px] leading-7 text-ink-soft">
+              No setup checklists. Create the household, share one code with everyone at home, and
+              start logging the chai you bought this morning.
+            </p>
+            <Link href="/signup" className={buttonClass("primary", "md", "mt-6")}>
               Start your household
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-            <Link href="/login" className={buttonClass("outline", "lg", "bg-white/80 px-6")}>
-              I already have an account
-            </Link>
           </div>
 
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[13px] font-semibold text-ink-soft">
-            {["Free to run locally", "No bank linking needed", "Family accounts & roles"].map(
-              (item) => (
-                <li key={item} className="inline-flex items-center gap-1.5">
-                  <span className="grid size-5 place-items-center rounded-full bg-forest/10 text-forest">
-                    <Check className="size-3" aria-hidden="true" />
+          <ol className="lg:col-span-7">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="grid grid-cols-[auto_1fr] gap-5 sm:gap-7">
+                <div className="flex flex-col items-center">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full border border-forest/15 bg-cream font-display text-[20px] font-semibold text-forest shadow-[0_8px_18px_-12px_rgba(20,56,44,0.55)]">
+                    {index + 1}
                   </span>
-                  {item}
-                </li>
-              ),
-            )}
-          </ul>
-        </div>
-
-        {/* mock dashboard visual */}
-        <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
-          <div
-            aria-hidden="true"
-            className="absolute -inset-6 -z-10 rounded-[44px] bg-[radial-gradient(70%_70%_at_60%_30%,rgba(232,163,61,0.28),transparent_70%)] blur-xl"
-          />
-          <div className="animate-rise relative rounded-[30px] border border-line bg-cream p-4 shadow-[0_40px_80px_-40px_rgba(20,56,44,0.55)] sm:p-5 lg:rotate-[-1.2deg]">
-            <div className="flex items-center justify-between gap-3 px-1 pb-4">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-soft/70">
-                  December 2026 · Sharma family
-                </p>
-                <p className="mt-0.5 font-display text-[22px] font-semibold leading-tight text-ink">
-                  This month at a glance
-                </p>
-              </div>
-              <span className="hidden items-center gap-1.5 rounded-full bg-[#e7f5ee] px-3 py-1.5 text-[11px] font-bold text-[#146c43] sm:inline-flex">
-                <span className="size-1.5 rounded-full bg-[#146c43]" aria-hidden="true" />
-                On track
-              </span>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-2xl bg-[#14382c] p-3.5 text-[#fbf6ea] sm:p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#c8d3c9]/65">
-                  Income
-                </p>
-                <p className="mt-1.5 font-display text-[21px] font-semibold leading-none tabular-nums sm:text-[24px]">
-                  ₹87,000
-                </p>
-              </div>
-              <div className="rounded-2xl border border-line bg-white p-3.5 sm:p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink-soft">
-                  Spent
-                </p>
-                <p className="mt-1.5 font-display text-[21px] font-semibold leading-none tabular-nums text-ink sm:text-[24px]">
-                  ₹42,300
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#fbf1df] p-3.5 sm:p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#98620f]">
-                  Saved
-                </p>
-                <p className="mt-1.5 font-display text-[21px] font-semibold leading-none tabular-nums text-ink sm:text-[24px]">
-                  ₹44,700
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-3.5 grid gap-3.5 sm:grid-cols-[1.05fr_1fr]">
-              <div className="rounded-2xl border border-line bg-white p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-[13px] font-semibold text-ink">Spending by category</p>
-                  <span className="text-[11px] font-semibold text-ink-soft">Donut</span>
+                  {index < STEPS.length - 1 ? (
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 w-px flex-1 bg-[repeating-linear-gradient(to_bottom,rgba(20,56,44,0.28)_0_4px,transparent_4px_9px)]"
+                    />
+                  ) : null}
                 </div>
-                <DonutChart
-                  slices={DONUT_SLICES}
-                  centerLabel="Spent"
-                  centerValue="₹42.3k"
-                  size={160}
-                />
-              </div>
-              <div className="flex flex-col justify-between gap-3">
-                <div className="rounded-2xl border border-line bg-white p-4">
-                  <div className="flex items-center justify-between text-[13px]">
-                    <span className="font-semibold text-ink">🛒 Groceries budget</span>
-                    <span className="font-bold tabular-nums text-forest">72%</span>
-                  </div>
-                  <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-paper-deep">
-                    <div className="h-full w-[72%] rounded-full bg-forest" />
-                  </div>
-                  <p className="mt-2 text-[11px] text-ink-soft">₹6,480 of ₹9,000 used</p>
+                <div className={index < STEPS.length - 1 ? "pb-9" : ""}>
+                  <h3 className="font-display text-[24px] font-semibold leading-snug tracking-tight text-ink sm:text-[28px]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 max-w-xl text-[15px] leading-7 text-ink-soft">{step.body}</p>
                 </div>
-                <div className="rounded-2xl border border-line bg-white p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="grid size-8 place-items-center rounded-xl bg-rose-50 text-sm">
-                        🏠
-                      </span>
-                      <div>
-                        <p className="text-[13px] font-semibold leading-tight text-ink">
-                          House rent
-                        </p>
-                        <p className="text-[11px] text-ink-soft">Paid this month</p>
-                      </div>
-                    </div>
-                    <span className="text-[13px] font-bold tabular-nums text-ink">₹18,000</span>
-                  </div>
-                </div>
-                <div className="rounded-2xl border border-line bg-white p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="grid size-8 place-items-center rounded-xl bg-[#fbf1df] text-sm">
-                        💡
-                      </span>
-                      <div>
-                        <p className="text-[13px] font-semibold leading-tight text-ink">
-                          Electricity bill
-                        </p>
-                        <p className="text-[11px] text-[#98620f]">Due in 3 days</p>
-                      </div>
-                    </div>
-                    <span className="text-[13px] font-bold tabular-nums text-ink">₹1,850</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* floating chips */}
-          <div className="animate-rise absolute -left-3 -top-5 hidden items-center gap-2 rounded-2xl border border-line bg-white px-3.5 py-2.5 text-xs font-semibold text-ink shadow-[0_18px_36px_-18px_rgba(20,56,44,0.45)] sm:flex lg:-left-6">
-            <span className="grid size-7 place-items-center rounded-full bg-[#e7f5ee] text-[#146c43]">
-              <Check className="size-3.5" aria-hidden="true" />
-            </span>
-            Rent marked paid
-          </div>
-          <div className="animate-rise absolute -bottom-5 -right-2 hidden items-center gap-2 rounded-2xl border border-line bg-white px-3.5 py-2.5 text-xs font-semibold text-ink shadow-[0_18px_36px_-18px_rgba(20,56,44,0.45)] sm:flex lg:-right-4">
-            <span className="grid size-7 place-items-center rounded-full bg-[#fbf1df] text-[#98620f]">
-              <Wallet className="size-3.5" aria-hidden="true" />
-            </span>
-            Saved 51% of income
-          </div>
-        </div>
-      </section>
-
-      {/* -------------------------------------------------------- trust strip */}
-      <section className="border-y border-line/70 bg-cream/60">
-        <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-6 text-sm sm:grid-cols-3 sm:px-6">
-          {[
-            {
-              icon: ShieldCheck,
-              title: "Private by default",
-              body: "Start on your own machine — no accounts to link, no bank feeds.",
-            },
-            {
-              icon: Users,
-              title: "One household, many logins",
-              body: "Every entry is tagged with who paid, so nobody has to guess.",
-            },
-            {
-              icon: CalendarClock,
-              title: "Bills that chase themselves",
-              body: "Overdue, due soon, upcoming and paid states, sorted for you.",
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="flex items-start gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-white text-forest shadow-[0_1px_2px_rgba(28,42,36,0.05)]">
-                  <Icon className="size-[18px]" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-semibold text-ink">{item.title}</p>
-                  <p className="mt-0.5 text-[13px] leading-5 text-ink-soft">{item.body}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* --------------------------------------------------------- features */}
-      <section id="features" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 lg:py-24">
-        <div className="max-w-2xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-forest/75">
-            Everything a household needs
-          </p>
-          <h2 className="mt-3 font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-ink sm:text-[44px]">
-            Less spreadsheet, more clarity.
-          </h2>
-          <p className="mt-4 text-[15px] leading-7 text-ink-soft sm:text-base">
-            Expense Tracker keeps the essentials sharp and skips the clutter. Six things it does really
-            well — so the whole family actually uses it.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <article
-                key={feature.title}
-                className="group rounded-[26px] border border-line bg-cream p-6 shadow-[0_1px_2px_rgba(28,42,36,0.03)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_24px_44px_-30px_rgba(20,56,44,0.45)]"
-              >
-                <span
-                  className={`grid size-11 place-items-center rounded-2xl transition group-hover:scale-105 ${feature.tint}`}
-                >
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 font-display text-[22px] font-semibold leading-snug tracking-tight text-ink">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-ink-soft">{feature.body}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------ how it works */}
-      <section id="how" className="scroll-mt-24 border-y border-line/70 bg-cream/50">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-forest/75">
-                Up and running in minutes
-              </p>
-              <h2 className="mt-3 font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-ink sm:text-[44px]">
-                Three steps to a calmer month-end.
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-6 text-ink-soft">
-              No setup checklists. Sign up, share a code with your family, and start logging the
-              chai you bought this morning.
-            </p>
-          </div>
-
-          <ol className="mt-10 grid gap-4 md:grid-cols-3">
-            {STEPS.map((step) => (
-              <li
-                key={step.n}
-                className="relative overflow-hidden rounded-[26px] border border-line bg-white p-6"
-              >
-                <span
-                  className="pointer-events-none absolute -right-1 -top-3 font-display text-[92px] font-semibold leading-none text-forest/[0.07]"
-                  aria-hidden="true"
-                >
-                  {step.n}
-                </span>
-                <span className="inline-grid h-7 place-items-center rounded-full bg-[#14382c] px-3 text-[11px] font-bold tracking-[0.14em] text-saffron">
-                  STEP {step.n}
-                </span>
-                <h3 className="mt-4 font-display text-[23px] font-semibold leading-snug tracking-tight text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-ink-soft">{step.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* --------------------------------------------------------- final CTA */}
-      <section id="start" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 lg:py-24">
-        <div className="relative overflow-hidden rounded-[36px] bg-[#14382c] px-6 py-12 text-[#fbf6ea] sm:px-12 lg:px-16 lg:py-16">
+      {/* ---------------------------------------------------------- final CTA */}
+      <section
+        id="start"
+        className="mx-auto w-full max-w-[1240px] scroll-mt-28 px-3 py-16 sm:px-6 sm:py-20 lg:py-24"
+      >
+        <div className="relative overflow-hidden rounded-[36px] bg-[#0f2f25] px-6 py-12 text-[#f8f3e6] sm:rounded-[44px] sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+          <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-28 size-[380px] rounded-full bg-[radial-gradient(circle,rgba(232,163,61,0.42),transparent_65%)]"
+            className="pointer-events-none absolute -right-24 -top-28 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(232,163,61,0.4),transparent_65%)]"
           />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-32 left-1/3 size-[320px] rounded-full bg-[#2f7d5e]/35 blur-3xl"
           />
-          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-xl">
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f6d78c]">
-                <Sparkles className="size-3" aria-hidden="true" />
-                Start today
-              </p>
-              <h2 className="mt-4 font-display text-[34px] font-semibold leading-[1.06] tracking-[-0.02em] sm:text-[44px]">
-                Your family’s money story starts with one entry.
+
+          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <div className="flex items-center gap-3">
+                <BrandTile className="size-12" />
+                <div className="leading-tight">
+                  <p className="font-display text-[19px] font-semibold tracking-[-0.02em] text-[#fbf6ea]">
+                    Expense Tracker
+                  </p>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[#c8d3c9]/65">
+                    Family ledger
+                  </p>
+                </div>
+              </div>
+              <h2 className="mt-7 max-w-2xl font-display text-[34px] font-semibold leading-[1.04] tracking-[-0.025em] sm:text-[48px]">
+                Start the ledger your family will actually use.
               </h2>
-              <p className="mt-4 max-w-lg text-[15px] leading-7 text-[#d7e0d8]/75">
-                Create a household, invite your family and load optional sample data if you want
-                to see the dashboard in action first.
+              <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#d6dfd4]/80">
+                Create a household, invite everyone with one code, and add optional sample data if
+                you’d like to see the dashboard in action first.
               </p>
             </div>
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-              <Link href="/signup" className={buttonClass("saffron", "lg", "px-6")}>
+
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-stretch">
+              <Link href="/signup" className={buttonClass("saffron", "lg", "group px-6")}>
                 Create your account
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
               <Link href="/login" className={buttonClass("sidebar", "lg", "px-6")}>
-                Sign in instead
+                Sign in to your household
               </Link>
+              <p className="text-center text-xs text-[#c8d3c9]/65 lg:text-left">
+                Free to run locally · Installs as an app
+              </p>
             </div>
           </div>
         </div>
@@ -490,14 +728,35 @@ export default function LandingPage() {
 
       {/* ------------------------------------------------------------- footer */}
       <footer className="border-t border-line/70">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <Link href="/" className="shrink-0" aria-label="Expense Tracker home">
-            <BrandLockup className="h-24 w-auto sm:h-28" alt="" />
-          </Link>
-          <p className="max-w-md text-xs leading-5 text-ink-soft">
-            A warm family ledger — rupees in, clarity out. Runs locally with SQLite, or in the cloud
-            with Supabase.
-          </p>
+        <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xs">
+            <Link href="/" className="inline-block" aria-label="Expense Tracker home">
+              <BrandLockup className="h-28 w-auto sm:h-32" alt="" />
+            </Link>
+          </div>
+          <div className="flex flex-col gap-4 md:items-end">
+            <nav
+              className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ink-soft"
+              aria-label="Footer"
+            >
+              <a href="#features" className="transition hover:text-ink">
+                Features
+              </a>
+              <a href="#how" className="transition hover:text-ink">
+                How it works
+              </a>
+              <Link href="/login" className="transition hover:text-ink">
+                Sign in
+              </Link>
+              <Link href="/signup" className="transition hover:text-ink">
+                Create account
+              </Link>
+            </nav>
+            <p className="max-w-md text-xs leading-5 text-ink-soft md:text-right">
+              A warm family ledger — rupees in, clarity out. Runs locally with SQLite, or in the
+              cloud with Supabase.
+            </p>
+          </div>
         </div>
       </footer>
     </div>
