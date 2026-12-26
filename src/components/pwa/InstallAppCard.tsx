@@ -69,7 +69,7 @@ export function InstallAppCard() {
   const installed = standalone || installedThisSession;
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+    <div className="rounded-2xl border border-line bg-[#1a1c1f] p-4 sm:p-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-3.5">
           <Image
@@ -78,7 +78,7 @@ export function InstallAppCard() {
             width={56}
             height={56}
             unoptimized
-            className="size-14 shrink-0 rounded-[18px] shadow-[0_10px_22px_-12px_rgba(20,56,44,0.65)]"
+            className="size-14 shrink-0 rounded-[18px] shadow-[0_10px_22px_-12px_rgba(17, 18, 20,0.65)]"
           />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-ink">Expense Tracker on your home screen</p>
@@ -104,7 +104,7 @@ export function InstallAppCard() {
       {!installed && !promptAvailable ? (
         isIOS ? (
           <div className="mt-4 flex items-start gap-3 rounded-2xl bg-paper px-4 py-3.5 text-[13px] leading-5 text-ink-soft">
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-white text-forest shadow-sm">
+            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#1a1c1f] text-forest shadow-sm">
               <Share className="size-4" aria-hidden="true" />
             </span>
             <p>
@@ -115,7 +115,7 @@ export function InstallAppCard() {
           </div>
         ) : (
           <div className="mt-4 flex items-start gap-3 rounded-2xl bg-paper px-4 py-3.5 text-[13px] leading-5 text-ink-soft">
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-white text-forest shadow-sm">
+            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#1a1c1f] text-forest shadow-sm">
               <Smartphone className="size-4" aria-hidden="true" />
             </span>
             <p>

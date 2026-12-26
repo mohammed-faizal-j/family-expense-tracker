@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="theme-color" content="#08090a" />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/icon.png" type="image/png" />
     <title>You’re offline · Expense Tracker</title>
     <style>
       :root {
-        color-scheme: light;
-        --paper: #f7f4ec;
-        --cream: #fffdf8;
-        --forest: #14382c;
-        --forest-bright: #0f6b4f;
-        --saffron: #e8a33d;
-        --ink: #1c2a24;
-        --ink-soft: #5f6c64;
-        --line: #e6dfd0;
+        color-scheme: dark;
+        --paper: #08090a;
+        --cream: #131416;
+        --forest: #d2d5da;
+        --forest-bright: #d2d5da;
+        --saffron: #c3c7ce;
+        --ink: #f1f2f3;
+        --ink-soft: #a2a6ad;
+        --line: #282a2e;
       }
       * {
         box-sizing: border-box;
@@ -33,8 +33,8 @@
         min-height: 100dvh;
         padding: 24px;
         background:
-          radial-gradient(60% 55% at 82% 0%, rgba(232, 163, 61, 0.2), transparent 65%),
-          radial-gradient(55% 50% at 8% 100%, rgba(15, 107, 79, 0.12), transparent 60%),
+          radial-gradient(60% 55% at 82% 0%, rgba(195, 199, 206, 0.2), transparent 65%),
+          radial-gradient(55% 50% at 8% 100%, rgba(139, 144, 153, 0.16), transparent 60%),
           var(--paper);
         color: var(--ink);
         font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -47,13 +47,17 @@
         border: 1px solid var(--line);
         border-radius: 28px;
         background: var(--cream);
-        box-shadow: 0 30px 60px -42px rgba(20, 56, 44, 0.55);
+        box-shadow: 0 30px 60px -42px rgba(0, 0, 0, 0.75);
       }
       .logo {
         display: block;
         width: auto;
-        height: 104px;
+        height: 124px;
         margin: 0 auto;
+        padding: 10px 12px;
+        border-radius: 24px;
+        background: #f2f3f4;
+        box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.65);
       }
       h1 {
         margin: 10px 0 0;
@@ -76,18 +80,18 @@
         border: 0;
         border-radius: 16px;
         background: var(--forest-bright);
-        color: #fff;
+        color: #131416;
         font: inherit;
         font-size: 15px;
         font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 12px 26px -14px rgba(15, 107, 79, 0.8);
+        box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.8);
       }
       button:active {
         transform: scale(0.98);
       }
       button:focus-visible {
-        outline: 2px solid rgba(15, 107, 79, 0.55);
+        outline: 2px solid rgba(210, 213, 218, 0.55);
         outline-offset: 3px;
       }
       .hint {

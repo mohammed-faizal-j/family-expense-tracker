@@ -5,7 +5,7 @@ import { buttonClass } from "@/components/ui/button-styles";
 export default function NotFound() {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-4 py-16 text-center">
-      <span className="grid size-16 place-items-center rounded-3xl bg-[#fbf1df] text-[#a56b17]">
+      <span className="grid size-16 place-items-center rounded-3xl bg-[#24262a] text-[#d7dae0]">
         <Compass className="size-7" aria-hidden="true" />
       </span>
       <p className="mt-6 font-display text-[64px] font-semibold leading-none tracking-tight text-forest">

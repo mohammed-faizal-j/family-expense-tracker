@@ -58,7 +58,7 @@ export function CopyButton({ value, label = "Copy invite code" }: { value: strin
       type="button"
       onClick={onCopy}
       aria-label={label}
-      className={buttonClass("outline", "sm", "bg-white")}
+      className={buttonClass("outline", "sm", "bg-[#1a1c1f]")}
     >
       {copied ? <Check className="size-4 text-forest" /> : <Copy className="size-4" />}
       {copied ? "Copied" : "Copy"}

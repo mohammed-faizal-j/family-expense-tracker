@@ -49,12 +49,12 @@ export const metadata: Metadata = {
 };
 
 const CARD =
-  "rounded-[28px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(28,42,36,0.03)] sm:p-6";
+  "rounded-[28px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(241, 242, 243,0.03)] sm:p-6";
 
 const BILL_TONE: Record<BillState, string> = {
   paid: "text-forest",
-  overdue: "font-semibold text-rose-600",
-  "due-soon": "font-semibold text-[#98620f]",
+  overdue: "font-semibold text-rose-400",
+  "due-soon": "font-semibold text-[#d4d7dd]",
   upcoming: "text-ink-soft",
 };
 
@@ -289,7 +289,7 @@ async function DashboardContent({
           value={formatINR(netPaise)}
           icon={<PiggyBank className="size-[18px]" aria-hidden="true" />}
           tone={netPaise >= 0 ? "forest" : "rose"}
-          valueClassName={netPaise < 0 ? "text-rose-600" : ""}
+          valueClassName={netPaise < 0 ? "text-rose-400" : ""}
           className="sm:col-span-2 xl:col-span-1"
           footer={
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -308,7 +308,7 @@ async function DashboardContent({
                   netDiff > 0
                     ? "font-semibold text-forest"
                     : netDiff < 0
-                      ? "font-semibold text-rose-600"
+                      ? "font-semibold text-rose-400"
                       : ""
                 }
               >
@@ -352,7 +352,7 @@ async function DashboardContent({
           />
           {trackedBudgets.length === 0 ? (
             <div className="mt-5 flex flex-col items-center rounded-2xl border border-dashed border-line bg-paper/50 px-4 py-7 text-center">
-              <span className="grid size-11 place-items-center rounded-2xl bg-[#fbf1df] text-[#a56b17]">
+              <span className="grid size-11 place-items-center rounded-2xl bg-[#24262a] text-[#d7dae0]">
                 <PiggyBank className="size-5" aria-hidden="true" />
               </span>
               <p className="mt-3 text-sm font-semibold text-ink">No budgets set yet</p>
@@ -376,9 +376,9 @@ async function DashboardContent({
                   <span
                     className={`text-xs font-bold tabular-nums ${
                       totals.pct > 100
-                        ? "text-rose-600"
+                        ? "text-rose-400"
                         : totals.pct >= 85
-                          ? "text-[#98620f]"
+                          ? "text-[#d4d7dd]"
                           : "text-forest"
                     }`}
                   >
@@ -391,7 +391,7 @@ async function DashboardContent({
                       totals.pct > 100
                         ? "bg-rose-500"
                         : totals.pct >= 85
-                          ? "bg-[#e8a33d]"
+                          ? "bg-[#c3c7ce]"
                           : "bg-forest"
                     }`}
                     style={{ width: `${Math.min(Math.max(totals.pct, 0), 100)}%` }}
@@ -514,7 +514,7 @@ async function DashboardContent({
           />
           {bills.length === 0 ? (
             <div className="mt-5 flex flex-col items-center rounded-2xl border border-dashed border-line bg-paper/50 px-4 py-7 text-center">
-              <span className="grid size-11 place-items-center rounded-2xl bg-[#fbf1df] text-[#a56b17]">
+              <span className="grid size-11 place-items-center rounded-2xl bg-[#24262a] text-[#d7dae0]">
                 <CalendarClock className="size-5" aria-hidden="true" />
               </span>
               <p className="mt-3 text-sm font-semibold text-ink">No recurring bills yet</p>
@@ -575,7 +575,7 @@ function BudgetMiniRow({ row }: { row: BudgetRow }) {
     row.state === "over"
       ? "bg-rose-500"
       : row.state === "near"
-        ? "bg-[#e8a33d]"
+        ? "bg-[#c3c7ce]"
         : "bg-forest";
   return (
     <li>
@@ -591,7 +591,7 @@ function BudgetMiniRow({ row }: { row: BudgetRow }) {
           <div className="flex items-baseline justify-between gap-2">
             <p className="truncate text-[13px] font-semibold text-ink">{row.category.name}</p>
             <p className="shrink-0 text-xs tabular-nums text-ink-soft">
-              <span className={`font-bold ${over ? "text-rose-600" : "text-ink"}`}>
+              <span className={`font-bold ${over ? "text-rose-400" : "text-ink"}`}>
                 {formatINR(row.spentPaise)}
               </span>{" "}
               / {formatINR(row.limitPaise ?? 0)}
@@ -644,25 +644,25 @@ function GettingStartedCard({
   ];
 
   return (
-    <section className="relative overflow-hidden rounded-[30px] bg-[#14382c] p-6 text-[#fbf6ea] shadow-[0_30px_60px_-40px_rgba(20,56,44,0.7)] sm:p-8">
+    <section className="relative overflow-hidden rounded-[30px] bg-[#111214] p-6 text-[#f2f3f4] shadow-[0_30px_60px_-40px_rgba(17, 18, 20,0.7)] sm:p-8">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-[radial-gradient(circle,rgba(232,163,61,0.35),transparent_65%)]"
+        className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-[radial-gradient(circle,rgba(195, 199, 206,0.35),transparent_65%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/4 size-56 rounded-full bg-[#2f7d5e]/40 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 left-1/4 size-56 rounded-full bg-[#8b9099]/40 blur-3xl"
       />
       <div className="relative grid gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div>
-          <p className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f6d78c]">
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e6e8ec]">
             <Sparkles className="size-3" aria-hidden="true" />
             Getting started
           </p>
           <h2 className="mt-4 font-display text-[30px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[36px]">
             Your ledger is empty — a clean slate.
           </h2>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-[#d7e0d8]/75">
+          <p className="mt-3 max-w-xl text-sm leading-6 text-[#d0d3d9]/75">
             Add your first expense and income, set a budget or a recurring bill. Or load three
             months of realistic sample data to see the dashboard, budgets and reports in action.
           </p>
@@ -679,7 +679,7 @@ function GettingStartedCard({
               <Plus className="size-4" aria-hidden="true" /> Add expense
             </Link>
           </div>
-          <p className="mt-3 text-xs leading-5 text-[#d7e0d8]/55">
+          <p className="mt-3 text-xs leading-5 text-[#d0d3d9]/55">
             Sample data only loads while the household has no expenses, income, bills or budgets.
           </p>
         </div>
@@ -695,13 +695,13 @@ function GettingStartedCard({
                   {step.icon}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-[#fbf6ea]">{step.label}</span>
-                  <span className="mt-0.5 block text-xs leading-5 text-[#d7e0d8]/65">
+                  <span className="block text-sm font-semibold text-[#f2f3f4]">{step.label}</span>
+                  <span className="mt-0.5 block text-xs leading-5 text-[#d0d3d9]/65">
                     {step.hint}
                   </span>
                 </span>
                 <ArrowRight
-                  className="size-4 shrink-0 text-[#d7e0d8]/50 transition group-hover:translate-x-0.5 group-hover:text-saffron"
+                  className="size-4 shrink-0 text-[#d0d3d9]/50 transition group-hover:translate-x-0.5 group-hover:text-saffron"
                   aria-hidden="true"
                 />
               </Link>

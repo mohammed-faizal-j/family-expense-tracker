@@ -79,7 +79,7 @@ export function Modal({ open, onClose, title, description, children, size = "md"
   return createPortal(
     <div className="fixed inset-0 z-[110] flex items-end justify-center sm:items-center sm:p-6">
       <div
-        className="animate-fade absolute inset-0 bg-[#0c1d17]/55 backdrop-blur-[3px]"
+        className="animate-fade absolute inset-0 bg-[#000000]/55 backdrop-blur-[3px]"
         onMouseDown={() => onCloseRef.current()}
         aria-hidden="true"
       />
@@ -90,7 +90,7 @@ export function Modal({ open, onClose, title, description, children, size = "md"
         aria-labelledby="modal-title"
         aria-describedby={description ? "modal-description" : undefined}
         tabIndex={-1}
-        className={`animate-sheet relative z-10 flex max-h-[93dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-white/60 bg-cream shadow-[0_30px_80px_-20px_rgba(12,29,23,0.6)] outline-none sm:rounded-[28px] ${
+        className={`animate-sheet relative z-10 flex max-h-[93dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-line bg-cream shadow-[0_30px_80px_-20px_rgba(0, 0, 0,0.6)] outline-none sm:rounded-[28px] ${
           size === "lg" ? "sm:max-w-2xl" : "sm:max-w-lg"
         }`}
       >
@@ -112,7 +112,7 @@ export function Modal({ open, onClose, title, description, children, size = "md"
             type="button"
             onClick={() => onCloseRef.current()}
             aria-label="Close dialog"
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white text-ink-soft transition hover:bg-paper-deep hover:text-ink"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-[#17171a] text-ink-soft transition hover:bg-paper-deep hover:text-ink"
           >
             <X className="size-[18px]" />
           </button>

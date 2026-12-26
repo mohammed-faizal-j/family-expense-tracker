@@ -56,7 +56,7 @@ export function DonutChart({ slices, centerLabel, centerValue, size = 208 }: Don
           cy={center}
           r={radius}
           fill="none"
-          stroke="#efe9dc"
+          stroke="#25272b"
           strokeWidth={stroke}
         />
         {arcs.map((arc) => (

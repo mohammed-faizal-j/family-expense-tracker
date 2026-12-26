@@ -34,15 +34,15 @@ export function useToast(): ToastApi {
 }
 
 const TONE: Record<ToastKind, string> = {
-  success: "border-emerald-200/80 bg-[#f4fbf7]/95 text-emerald-950",
-  error: "border-rose-200/80 bg-[#fff6f5]/95 text-rose-950",
-  info: "border-line bg-white/95 text-ink",
+  success: "border-emerald-500/25 bg-[#10231b]/95 text-emerald-50",
+  error: "border-rose-500/25 bg-[#2a1518]/95 text-rose-50",
+  info: "border-line bg-[#1a1c1f]/95 text-ink",
 };
 
 function ToastIcon({ kind }: { kind: ToastKind }) {
-  if (kind === "success") return <CircleCheck className="size-[18px] shrink-0 text-emerald-600" />;
-  if (kind === "error") return <CircleAlert className="size-[18px] shrink-0 text-rose-600" />;
-  return <Info className="size-[18px] shrink-0 text-forest" />;
+  if (kind === "success") return <CircleCheck className="size-[18px] shrink-0 text-emerald-400" />;
+  if (kind === "error") return <CircleAlert className="size-[18px] shrink-0 text-rose-400" />;
+  return <Info className="size-[18px] shrink-0 text-ink-soft" />;
 }
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -84,7 +84,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             role={toast.kind === "error" ? "alert" : "status"}
-            className={`animate-toast pointer-events-auto flex w-full max-w-sm items-start gap-2.5 rounded-2xl border px-4 py-3 shadow-[0_16px_40px_-16px_rgba(28,42,36,0.35)] backdrop-blur ${TONE[toast.kind]}`}
+            className={`animate-toast pointer-events-auto flex w-full max-w-sm items-start gap-2.5 rounded-2xl border px-4 py-3 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.7)] backdrop-blur ${TONE[toast.kind]}`}
           >
             <span className="mt-0.5">
               <ToastIcon kind={toast.kind} />
@@ -94,7 +94,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Dismiss notification"
-              className="-mr-1 rounded-lg p-1 opacity-50 transition hover:bg-black/5 hover:opacity-100"
+              className="-mr-1 rounded-lg p-1 opacity-60 transition hover:bg-white/10 hover:opacity-100"
             >
               <X className="size-4" />
             </button>

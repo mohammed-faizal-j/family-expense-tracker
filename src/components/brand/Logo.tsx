@@ -51,7 +51,7 @@ export function BrandLockup({
 export function BrandTile({ className = "size-11", preload = false }: BrandArtProps) {
   return (
     <span
-      className={`inline-grid shrink-0 place-items-center rounded-[24%] bg-[#fffdf8] shadow-[0_10px_24px_-14px_rgba(0,0,0,0.65)] ring-1 ring-black/[0.06] ${className}`}
+      className={`inline-grid shrink-0 place-items-center rounded-[24%] bg-[#f2f3f4] shadow-[0_10px_24px_-14px_rgba(0,0,0,0.65)] ring-1 ring-black/[0.06] ${className}`}
     >
       <BrandMark className="h-auto w-[80%]" preload={preload} />
     </span>

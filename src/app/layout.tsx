@@ -27,13 +27,14 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Expense Tracker",
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
   },
   formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f4ec",
+  themeColor: "#08090a",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   // Let the installed app draw behind the phone's status bar / home indicator;

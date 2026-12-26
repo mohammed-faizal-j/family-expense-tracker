@@ -28,7 +28,7 @@ export function PageSkeleton({ cards = 3 }: { cards?: number }) {
 export function AppSkeleton() {
   return (
     <div className="min-h-dvh bg-paper" aria-hidden="true">
-      <div className="fixed inset-y-0 left-0 hidden w-[264px] flex-col bg-[#14382c] p-6 lg:flex">
+      <div className="fixed inset-y-0 left-0 hidden w-[264px] flex-col bg-[#111214] p-6 lg:flex">
         <div className="h-10 w-40 rounded-2xl bg-white/10" />
         <div className="mt-8 h-[88px] rounded-2xl bg-white/[0.07]" />
         <div className="mt-8 space-y-2.5">

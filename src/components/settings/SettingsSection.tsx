@@ -18,7 +18,7 @@ export function SettingsSection({
 }: SettingsSectionProps) {
   return (
     <section
-      className={`rounded-[28px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(28,42,36,0.03)] sm:p-6 ${className}`}
+      className={`rounded-[28px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(241, 242, 243,0.03)] sm:p-6 ${className}`}
     >
       <div className="flex items-start gap-3.5">
         <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-forest/[0.08] text-forest">

@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #f7f4ec;
-  --color-paper-deep: #efe9dc;
-  --color-cream: #fffdf8;
-  --color-ink: #1c2a24;
-  --color-ink-soft: #5f6c64;
-  --color-forest: #0f6b4f;
-  --color-forest-deep: #14382c;
-  --color-saffron: #e8a33d;
-  --color-line: #e6dfd0;
+  --color-paper: #08090a;
+  --color-paper-deep: #25272b;
+  --color-cream: #131416;
+  --color-ink: #f1f2f3;
+  --color-ink-soft: #a2a6ad;
+  --color-forest: #d2d5da;
+  --color-forest-deep: #111214;
+  --color-saffron: #c3c7ce;
+  --color-line: #282a2e;
   --font-sans: var(--font-manrope), "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 * {
@@ -35,8 +35,8 @@ body {
 }
 
 ::selection {
-  background: rgba(232, 163, 61, 0.35);
-  color: #14231d;
+  background: rgba(195, 199, 206, 0.35);
+  color: #060607;
 }
 
 :where(a, button, [role="button"], summary):focus-visible {
@@ -48,9 +48,9 @@ body {
   font-family: inherit;
 }
 
-/* Make the native date picker icon sit nicely on the warm inputs. */
+/* Make the native date picker icon follow the dark input styling. */
 input[type="date"]::-webkit-calendar-picker-indicator {
-  opacity: 0.55;
+  opacity: 0.7;
   cursor: pointer;
 }
 
@@ -211,20 +211,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .skeleton {
-  background: linear-gradient(100deg, #eae3d5 20%, #f7f2e8 40%, #eae3d5 60%);
+  background: linear-gradient(100deg, #1d1f22 20%, #27292d 40%, #1d1f22 60%);
   background-size: 200% 100%;
   animation: expense-tracker-shimmer 1.5s linear infinite;
 }
 
 .bg-dotted {
-  background-image: radial-gradient(rgba(28, 42, 36, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(241, 242, 243, 0.12) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
 .bg-grid-soft {
   background-image:
-    linear-gradient(to right, rgba(28, 42, 36, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 42, 36, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(241, 242, 243, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 242, 243, 0.045) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -236,10 +236,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   mask-image: radial-gradient(ellipse 90% 80% at 22% 12%, black, transparent 78%);
 }
 
-/* Thin, warm scrollbars for inner lists. */
+/* Thin scrollbars for inner lists. */
 .scroll-slim {
   scrollbar-width: thin;
-  scrollbar-color: rgba(28, 42, 36, 0.2) transparent;
+  scrollbar-color: rgba(241, 242, 243, 0.2) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

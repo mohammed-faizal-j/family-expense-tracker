@@ -42,9 +42,9 @@ const STATE_ORDER: Record<BillState, number> = {
 };
 
 const PILL: Record<BillState, string> = {
-  paid: "bg-[#e7f5ee] text-[#146c43]",
-  overdue: "bg-[#fdecea] text-[#b42318]",
-  "due-soon": "bg-[#fdf2dc] text-[#98620f]",
+  paid: "bg-[#13231d] text-[#7bd8ad]",
+  overdue: "bg-rose-500/10 text-rose-300",
+  "due-soon": "bg-[#282b30] text-[#d4d7dd]",
   upcoming: "bg-paper-deep text-ink-soft",
 };
 
@@ -63,7 +63,7 @@ function StatTile({
 }) {
   const tints = {
     forest: "bg-forest/[0.08] text-forest",
-    saffron: "bg-[#fbf1df] text-[#a56b17]",
+    saffron: "bg-[#24262a] text-[#d7dae0]",
     neutral: "bg-paper-deep text-ink-soft",
   } as const;
   return (
@@ -170,7 +170,7 @@ export function BillsBoard({
 
       {bills.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-[28px] border border-dashed border-line bg-cream/70 px-6 py-14 text-center">
-          <span className="grid size-16 place-items-center rounded-3xl bg-[#fbf1df] text-[#a56b17]">
+          <span className="grid size-16 place-items-center rounded-3xl bg-[#24262a] text-[#d7dae0]">
             <CalendarClock className="size-7" />
           </span>
           <h2 className="mt-4 font-display text-[26px] font-semibold text-ink">
@@ -189,7 +189,7 @@ export function BillsBoard({
           </button>
         </div>
       ) : (
-        <ul className="overflow-hidden rounded-[28px] border border-line bg-cream shadow-[0_1px_2px_rgba(28,42,36,0.03)]">
+        <ul className="overflow-hidden rounded-[28px] border border-line bg-cream shadow-[0_1px_2px_rgba(241, 242, 243,0.03)]">
           {rows.map(({ bill, status }, index) => {
             const label = dueLabel(status);
             const canUndo = isAdmin || bill.lastPaidBy === currentUserId;
@@ -255,7 +255,7 @@ export function BillsBoard({
                         <RotateCcw className="size-3.5" /> Undo
                       </ActionButton>
                     ) : (
-                      <span className="rounded-xl border border-line bg-white px-3 py-2 text-xs font-semibold text-ink-soft">
+                      <span className="rounded-xl border border-line bg-[#1a1c1f] px-3 py-2 text-xs font-semibold text-ink-soft">
                         Paid by {payer}
                       </span>
                     )
@@ -294,7 +294,7 @@ export function BillsBoard({
                     successMessage="Bill deleted."
                     variant="ghost"
                     size="icon-sm"
-                    className="hover:bg-rose-50 hover:text-rose-600"
+                    className="hover:bg-rose-500/10 hover:text-rose-300"
                     aria-label={`Delete ${bill.name}`}
                     title="Delete bill"
                   >

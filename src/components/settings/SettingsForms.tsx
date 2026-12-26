@@ -121,7 +121,7 @@ export function MembersList({ members, currentUserId, isAdmin, householdName }: 
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                       isMemberAdmin
-                        ? "bg-[#fbf1df] text-[#98620f]"
+                        ? "bg-[#24262a] text-[#d4d7dd]"
                         : "bg-paper-deep text-ink-soft"
                     }`}
                   >

@@ -80,12 +80,12 @@ async function SettingsContent() {
         >
           <ProfileForm fullName={user.fullName} />
           <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line/70 pt-4 text-xs text-ink-soft">
-            <span className="max-w-full truncate rounded-full border border-line bg-white px-2.5 py-1 font-semibold text-ink">
+            <span className="max-w-full truncate rounded-full border border-line bg-[#1a1c1f] px-2.5 py-1 font-semibold text-ink">
               {user.email}
             </span>
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-bold ${
-                isAdmin ? "bg-[#fbf1df] text-[#98620f]" : "bg-paper-deep text-ink-soft"
+                isAdmin ? "bg-[#24262a] text-[#d4d7dd]" : "bg-paper-deep text-ink-soft"
               }`}
             >
               {isAdmin ? (
@@ -110,7 +110,7 @@ async function SettingsContent() {
           {isAdmin ? (
             <HouseholdNameForm name={household.name} />
           ) : (
-            <div className="rounded-2xl border border-line bg-white px-4 py-3.5">
+            <div className="rounded-2xl border border-line bg-[#1a1c1f] px-4 py-3.5">
               <p className="font-display text-[23px] font-semibold leading-snug text-ink">
                 {household.name}
               </p>
@@ -217,21 +217,21 @@ async function SettingsContent() {
 
       {/* --------------------------------------------------------- sample data */}
       {isFresh ? (
-        <section className="relative overflow-hidden rounded-[28px] bg-[#14382c] p-6 text-[#fbf6ea] shadow-[0_30px_60px_-40px_rgba(20,56,44,0.7)] sm:p-7">
+        <section className="relative overflow-hidden rounded-[28px] bg-[#111214] p-6 text-[#f2f3f4] shadow-[0_30px_60px_-40px_rgba(17, 18, 20,0.7)] sm:p-7">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[radial-gradient(circle,rgba(232,163,61,0.35),transparent_65%)]"
+            className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[radial-gradient(circle,rgba(195, 199, 206,0.35),transparent_65%)]"
           />
           <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f6d78c]">
+              <p className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e6e8ec]">
                 <Sparkles className="size-3" aria-hidden="true" />
                 Sample data
               </p>
               <h2 className="mt-3 font-display text-[27px] font-semibold leading-tight tracking-tight sm:text-[30px]">
                 Want to see the app with numbers in it?
               </h2>
-              <p className="mt-2 text-sm leading-6 text-[#d7e0d8]/75">
+              <p className="mt-2 text-sm leading-6 text-[#d0d3d9]/75">
                 Load three months of demo expenses and income, eight category budgets and five
                 recurring bills — with house rent already marked paid for this month. It only works
                 while the household has no expenses, income, bills or budgets.
@@ -312,7 +312,7 @@ async function SettingsContent() {
           title="Data & mode"
           description="Where your household’s numbers live."
         >
-          <div className="flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3.5">
+          <div className="flex items-start gap-3 rounded-2xl border border-line bg-[#1a1c1f] px-4 py-3.5">
             <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-paper-deep text-ink-soft">
               {local ? (
                 <HardDrive className="size-4" aria-hidden="true" />

@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 const CARD =
-  "rounded-[28px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(28,42,36,0.03)] sm:p-6";
+  "rounded-[28px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(241, 242, 243,0.03)] sm:p-6";
 
 interface ReportsPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -225,12 +225,12 @@ async function ReportsContent({ searchParams }: ReportsPageProps) {
               value={formatINR(netPaise)}
               icon={<PiggyBank className="size-[18px]" aria-hidden="true" />}
               tone={netPaise >= 0 ? "forest" : "rose"}
-              valueClassName={netPaise < 0 ? "text-rose-600" : ""}
+              valueClassName={netPaise < 0 ? "text-rose-400" : ""}
               footer={
                 <span>
                   Last month:{" "}
                   <span
-                    className={`font-semibold ${prevNetPaise >= 0 ? "text-ink" : "text-rose-600"}`}
+                    className={`font-semibold ${prevNetPaise >= 0 ? "text-ink" : "text-rose-400"}`}
                   >
                     {formatINR(prevNetPaise)}
                   </span>
@@ -242,7 +242,7 @@ async function ReportsContent({ searchParams }: ReportsPageProps) {
               value={savingsRate !== null ? `${savingsRate}%` : "—"}
               icon={<Wallet className="size-[18px]" aria-hidden="true" />}
               tone="sky"
-              valueClassName={savingsRate !== null && savingsRate < 0 ? "text-rose-600" : ""}
+              valueClassName={savingsRate !== null && savingsRate < 0 ? "text-rose-400" : ""}
               footer={
                 savingsRate === null ? (
                   <span>No income recorded in {monthLabel(month, "short")}</span>
@@ -291,7 +291,7 @@ async function ReportsContent({ searchParams }: ReportsPageProps) {
                   </dt>
                   <dd
                     className={`mt-1 font-display text-[20px] font-semibold tabular-nums ${
-                      income6 - spent6 >= 0 ? "text-forest" : "text-rose-600"
+                      income6 - spent6 >= 0 ? "text-forest" : "text-rose-400"
                     }`}
                   >
                     {compactINR(income6 - spent6)}
@@ -364,7 +364,7 @@ async function ReportsContent({ searchParams }: ReportsPageProps) {
                         ? "Flat month on month"
                         : `${mom > 0 ? "Up" : "Down"} ${Math.abs(mom)}%`
                   }
-                  valueClassName={mom === null || mom === 0 ? "" : mom > 0 ? "text-rose-600" : "text-forest"}
+                  valueClassName={mom === null || mom === 0 ? "" : mom > 0 ? "text-rose-400" : "text-forest"}
                   detail={`Spending was ${formatINR(prevSpentPaise)} in ${monthLabel(prevMonth, "short")} and ${formatINR(spentPaise)} in ${monthLabel(month, "short")}.`}
                 />
               </ul>

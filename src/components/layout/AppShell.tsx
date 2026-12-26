@@ -91,7 +91,7 @@ function SidebarContent({
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-[#2f7d5e]/25 blur-3xl"
+        className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-[#8b9099]/25 blur-3xl"
       />
 
       {onClose ? (
@@ -101,7 +101,7 @@ function SidebarContent({
             onClick={onClose}
             aria-label="Close main menu"
             title="Close main menu"
-            className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-[#eef3ee] transition hover:bg-white/[0.14] focus-visible:outline-white/70"
+            className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-[#ebecef] transition hover:bg-white/[0.14] focus-visible:outline-white/70"
           >
             <X className="size-[18px]" aria-hidden="true" />
           </button>
@@ -119,28 +119,28 @@ function SidebarContent({
             preload={preloadBrand}
           />
           <span>
-            <span className="block whitespace-nowrap font-display text-[20px] font-semibold leading-none tracking-[-0.02em] text-[#fbf6ea]">
+            <span className="block whitespace-nowrap font-display text-[20px] font-semibold leading-none tracking-[-0.02em] text-[#f2f3f4]">
               Expense Tracker
             </span>
-            <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.24em] text-[#c8d3c9]/65">
+            <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.24em] text-[#c2c6cc]/65">
               Family ledger
             </span>
           </span>
         </Link>
 
         <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c8d3c9]/55">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c2c6cc]/55">
             Household
           </p>
           <p
-            className="mt-1 truncate font-display text-[19px] font-medium leading-snug text-[#fbf6ea]"
+            className="mt-1 truncate font-display text-[19px] font-medium leading-snug text-[#f2f3f4]"
             title={user.householdName}
           >
             {user.householdName}
           </p>
           <span
             className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-              isAdmin ? "bg-saffron/20 text-[#f6d78c]" : "bg-white/10 text-[#d8e2d9]"
+              isAdmin ? "bg-saffron/20 text-[#e6e8ec]" : "bg-white/10 text-[#d0d3d8]"
             }`}
           >
             {isAdmin ? <Crown className="size-3" /> : <Users className="size-3" />}
@@ -150,7 +150,7 @@ function SidebarContent({
       </div>
 
       <nav className="scroll-slim relative flex-1 overflow-y-auto px-3.5 pb-4" aria-label="Main menu">
-        <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#c8d3c9]/45">
+        <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#c2c6cc]/45">
           Menu
         </p>
         <ul className="space-y-1">
@@ -165,8 +165,8 @@ function SidebarContent({
                   aria-current={active ? "page" : undefined}
                   className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
                     active
-                      ? "bg-[#f8f2e4] text-[#14382c] shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)]"
-                      : "text-[#dbe4dc]/80 hover:bg-white/[0.07] hover:text-white"
+                      ? "bg-[#d2d5da] text-[#111214] shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)]"
+                      : "text-[#d3d6db]/80 hover:bg-white/[0.07] hover:text-white"
                   }`}
                 >
                   <Icon className="size-[18px] shrink-0" />
@@ -181,10 +181,10 @@ function SidebarContent({
         </ul>
 
         <div className="mt-6 rounded-2xl border border-dashed border-white/15 p-4">
-          <p className="flex items-center gap-1.5 text-xs font-bold text-[#f6d78c]">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-[#e6e8ec]">
             <Sparkles className="size-3.5" /> Family tip
           </p>
-          <p className="mt-1.5 text-[13px] leading-5 text-[#d7e0d8]/70">
+          <p className="mt-1.5 text-[13px] leading-5 text-[#d0d3d9]/70">
             Everyone signs in separately, so every rupee is tagged with who spent it.
           </p>
         </div>
@@ -198,8 +198,8 @@ function SidebarContent({
             {initials(user.fullName)}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-[#fbf6ea]">{user.fullName}</p>
-            <p className="truncate text-xs text-[#c8d3c9]/55">{user.email}</p>
+            <p className="truncate text-sm font-semibold text-[#f2f3f4]">{user.fullName}</p>
+            <p className="truncate text-xs text-[#c2c6cc]/55">{user.email}</p>
           </div>
         </div>
         <form action={signOutAction} className="mt-3">
@@ -287,7 +287,7 @@ function MobileMenu({
   return createPortal(
     <div className="fixed inset-0 z-[100] lg:hidden">
       <div
-        className="animate-fade absolute inset-0 bg-[#0c1d17]/60 backdrop-blur-[3px]"
+        className="animate-fade absolute inset-0 bg-[#000000]/60 backdrop-blur-[3px]"
         onMouseDown={() => onCloseRef.current()}
         aria-hidden="true"
       />
@@ -298,7 +298,7 @@ function MobileMenu({
         aria-modal="true"
         aria-label="Main menu"
         tabIndex={-1}
-        className="animate-drawer relative flex h-full w-[min(86vw,308px)] max-w-full flex-col overflow-hidden bg-[#14382c] text-[#f4efe2] shadow-[24px_0_70px_-20px_rgba(0,0,0,0.65)] outline-none"
+        className="animate-drawer relative flex h-full w-[min(86vw,308px)] max-w-full flex-col overflow-hidden bg-[#111214] text-[#eff0f1] shadow-[24px_0_70px_-20px_rgba(0,0,0,0.65)] outline-none"
       >
         <SidebarContent
           user={user}
@@ -337,7 +337,7 @@ export function AppShell({ user, children }: { user: AppShellUser; children: Rea
         aria-label="Main menu"
         aria-hidden={!desktopOpen || undefined}
         inert={!desktopOpen ? true : undefined}
-        className={`fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col overflow-hidden bg-[#14382c] text-[#f4efe2] transition-transform duration-300 ease-out lg:flex ${
+        className={`fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col overflow-hidden bg-[#111214] text-[#eff0f1] transition-transform duration-300 ease-out lg:flex ${
           desktopOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -444,7 +444,7 @@ export function AppShell({ user, children }: { user: AppShellUser; children: Rea
         href="/expenses?new=1"
         aria-label="Add expense"
         style={{ bottom: "calc(5rem + env(safe-area-inset-bottom))" }}
-        className="fixed right-4 z-40 grid size-14 place-items-center rounded-2xl bg-forest text-white shadow-[0_16px_34px_-10px_rgba(15,107,79,0.75)] transition active:scale-95 lg:hidden"
+        className="fixed right-4 z-40 grid size-14 place-items-center rounded-2xl bg-forest text-[#1a1307] shadow-[0_16px_34px_-10px_rgba(210, 213, 218,0.75)] transition active:scale-95 lg:hidden"
       >
         <Plus className="size-6" />
       </Link>

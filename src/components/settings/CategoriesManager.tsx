@@ -39,7 +39,7 @@ export function CategoriesManager({ categories }: { categories: Category[] }) {
           {categories.map((category) => (
             <li
               key={category.id}
-              className="flex items-center gap-3 rounded-2xl border border-line bg-white px-3.5 py-3"
+              className="flex items-center gap-3 rounded-2xl border border-line bg-[#1a1c1f] px-3.5 py-3"
             >
               <span
                 className="grid size-10 shrink-0 place-items-center rounded-xl text-lg"
@@ -72,7 +72,7 @@ export function CategoriesManager({ categories }: { categories: Category[] }) {
                 successMessage={`“${category.name}” deleted.`}
                 variant="ghost"
                 size="icon-sm"
-                className="hover:bg-rose-50 hover:text-rose-600"
+                className="hover:bg-rose-500/10 hover:text-rose-300"
                 aria-label={`Delete ${category.name}`}
                 title="Delete category"
               >

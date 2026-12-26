@@ -1,7 +1,7 @@
 import { avatarTone, formatINR, initials } from "@/lib/format";
 import type { MemberSlice } from "@/lib/finance";
 
-const BAR_COLORS = ["#0f6b4f", "#e8a33d", "#3b82f6", "#e11d48", "#8b5cf6", "#0d9488"];
+const BAR_COLORS = ["#d2d5da", "#c3c7ce", "#3b82f6", "#e11d48", "#8b5cf6", "#0d9488"];
 
 /** Horizontal bars showing how much each household member spent. */
 export function MemberSpend({ slices, totalPaise }: { slices: MemberSlice[]; totalPaise: number }) {

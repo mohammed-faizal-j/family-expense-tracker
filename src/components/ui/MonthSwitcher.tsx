@@ -11,7 +11,7 @@ interface MonthSwitcherProps {
 }
 
 const ARROW =
-  "grid size-9 place-items-center rounded-xl border border-line bg-white text-ink transition hover:border-forest/25 hover:bg-paper-deep/60";
+  "grid size-9 place-items-center rounded-xl border border-line bg-[#17171a] text-ink transition hover:border-forest/25 hover:bg-paper-deep/60";
 
 /** Previous / next month stepper. Never navigates past the current month. */
 export function MonthSwitcher({ month, basePath, className = "" }: MonthSwitcherProps) {
@@ -22,7 +22,7 @@ export function MonthSwitcher({ month, basePath, className = "" }: MonthSwitcher
 
   return (
     <div
-      className={`inline-flex items-center gap-1 rounded-2xl border border-line bg-cream p-1 shadow-[0_1px_2px_rgba(28,42,36,0.04)] ${className}`}
+      className={`inline-flex items-center gap-1 rounded-2xl border border-line bg-cream p-1 shadow-[0_1px_2px_rgba(241, 242, 243,0.04)] ${className}`}
     >
       <Link
         href={{ pathname: basePath, query: { month: previous } }}

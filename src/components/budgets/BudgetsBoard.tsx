@@ -18,9 +18,9 @@ interface BudgetsBoardProps {
 }
 
 const STATE_PILL: Record<BudgetRow["state"], string> = {
-  over: "bg-[#fdecea] text-[#b42318]",
-  near: "bg-[#fdf2dc] text-[#98620f]",
-  ok: "bg-[#e7f5ee] text-[#146c43]",
+  over: "bg-rose-500/10 text-rose-300",
+  near: "bg-[#282b30] text-[#d4d7dd]",
+  ok: "bg-[#13231d] text-[#7bd8ad]",
   none: "",
 };
 
@@ -33,9 +33,9 @@ const STATE_LABEL: Record<BudgetRow["state"], string> = {
 
 const STATE_COLOR: Record<BudgetRow["state"], string> = {
   over: "#e11d48",
-  near: "#e8a33d",
-  ok: "#0f6b4f",
-  none: "#c9c1b1",
+  near: "#c3c7ce",
+  ok: "#d2d5da",
+  none: "#3a3d42",
 };
 
 export function BudgetsBoard({ rows, monthName }: BudgetsBoardProps) {
@@ -47,22 +47,22 @@ export function BudgetsBoard({ rows, monthName }: BudgetsBoardProps) {
   const hasBudgets = totals.limitPaise > 0;
   const overBudget = totals.remainingPaise < 0;
   const totalColor =
-    totals.pct > 100 ? "#e11d48" : totals.pct >= 85 ? "#e8a33d" : "#0f6b4f";
+    totals.pct > 100 ? "#e11d48" : totals.pct >= 85 ? "#c3c7ce" : "#d2d5da";
 
   return (
     <div className="space-y-6">
       {/* ------------------------------------------------------------ summary */}
-      <section className="relative overflow-hidden rounded-[28px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(28,42,36,0.03)] sm:p-6">
+      <section className="relative overflow-hidden rounded-[28px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(241, 242, 243,0.03)] sm:p-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[#f3e3c3]/60 blur-2xl"
+          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[#c3c7ce]/10 blur-2xl"
         />
         <div className="relative">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-[24px] font-semibold tracking-tight text-ink">
               Monthly budget · {monthName}
             </h2>
-            <span className="rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-ink-soft">
+            <span className="rounded-full border border-line bg-[#1a1c1f] px-3 py-1 text-xs font-semibold text-ink-soft">
               {budgetedCount} of {rows.length} categories budgeted
             </span>
           </div>
@@ -92,7 +92,7 @@ export function BudgetsBoard({ rows, monthName }: BudgetsBoardProps) {
                   </p>
                   <p
                     className={`mt-1 font-display text-[30px] font-semibold leading-none tabular-nums sm:text-[34px] ${
-                      overBudget ? "text-rose-600" : "text-forest"
+                      overBudget ? "text-rose-400" : "text-forest"
                     }`}
                   >
                     {formatINR(Math.abs(totals.remainingPaise))}
@@ -113,7 +113,7 @@ export function BudgetsBoard({ rows, monthName }: BudgetsBoardProps) {
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-ink-soft">
                   <span>{totals.pct}% of the budget used this month</span>
                   {overBudget ? (
-                    <span className="inline-flex items-center gap-1 font-semibold text-rose-600">
+                    <span className="inline-flex items-center gap-1 font-semibold text-rose-400">
                       <TriangleAlert className="size-3.5" /> You&apos;ve crossed the overall budget
                     </span>
                   ) : (
@@ -129,7 +129,7 @@ export function BudgetsBoard({ rows, monthName }: BudgetsBoardProps) {
           ) : (
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#fbf1df] text-[#a56b17]">
+                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#24262a] text-[#d7dae0]">
                   <PiggyBank className="size-5" />
                 </span>
                 <div>
@@ -162,7 +162,7 @@ export function BudgetsBoard({ rows, monthName }: BudgetsBoardProps) {
           return (
             <article
               key={row.category.id}
-              className="flex flex-col rounded-[26px] border border-line bg-cream p-4 shadow-[0_1px_2px_rgba(28,42,36,0.03)] sm:p-5"
+              className="flex flex-col rounded-[26px] border border-line bg-cream p-4 shadow-[0_1px_2px_rgba(241, 242, 243,0.03)] sm:p-5"
             >
               <div className="flex items-start gap-3">
                 <span
@@ -211,7 +211,7 @@ export function BudgetsBoard({ rows, monthName }: BudgetsBoardProps) {
                   <div className="mt-3 flex items-center justify-between gap-2">
                     <p
                       className={`text-xs font-semibold ${
-                        over ? "text-rose-600" : "text-ink-soft"
+                        over ? "text-rose-400" : "text-ink-soft"
                       }`}
                     >
                       {over
@@ -250,7 +250,7 @@ export function BudgetsBoard({ rows, monthName }: BudgetsBoardProps) {
                         successMessage={`Budget for ${row.category.name} removed.`}
                         variant="ghost"
                         size="icon-sm"
-                        className="hover:bg-rose-50 hover:text-rose-600"
+                        className="hover:bg-rose-500/10 hover:text-rose-300"
                         aria-label={`Remove budget for ${row.category.name}`}
                         title="Remove budget"
                       >

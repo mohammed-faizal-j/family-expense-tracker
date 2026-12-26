@@ -5,10 +5,10 @@ export type StatTone = "forest" | "saffron" | "rose" | "neutral" | "sky";
 
 const CHIP: Record<StatTone, string> = {
   forest: "bg-forest/[0.08] text-forest",
-  saffron: "bg-[#fbf1df] text-[#a56b17]",
-  rose: "bg-rose-50 text-rose-600",
+  saffron: "bg-[#24262a] text-[#d7dae0]",
+  rose: "bg-rose-500/10 text-rose-300",
   neutral: "bg-paper-deep text-ink-soft",
-  sky: "bg-sky-50 text-sky-600",
+  sky: "bg-sky-500/10 text-sky-300",
 };
 
 interface StatCardProps {
@@ -33,7 +33,7 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <article
-      className={`rounded-[26px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(28,42,36,0.03)] ${className}`}
+      className={`rounded-[26px] border border-line bg-cream p-5 shadow-[0_1px_2px_rgba(241, 242, 243,0.03)] ${className}`}
     >
       <div className="flex items-center justify-between gap-3">
         <p className="min-w-0 truncate text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft">
@@ -72,7 +72,7 @@ export function DeltaBadge({
   const flat = pct === 0;
   const up = pct > 0;
   const good = invert ? !up : up;
-  const tone = flat ? "text-ink-soft" : good ? "text-forest" : "text-rose-600";
+  const tone = flat ? "text-ink-soft" : good ? "text-forest" : "text-rose-400";
   const Icon = flat ? Minus : up ? TrendingUp : TrendingDown;
   return (
     <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5">

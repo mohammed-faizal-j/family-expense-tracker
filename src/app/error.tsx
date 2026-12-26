@@ -19,7 +19,7 @@ export default function AppError({
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-4 py-16 text-center">
-      <span className="grid size-16 place-items-center rounded-3xl bg-rose-50 text-rose-600">
+      <span className="grid size-16 place-items-center rounded-3xl bg-rose-500/10 text-rose-300">
         <TriangleAlert className="size-7" aria-hidden="true" />
       </span>
       <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.22em] text-forest/70">

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const TONE = {
-  saffron: "bg-[#fbf1df] text-[#a56b17]",
+  saffron: "bg-[#24262a] text-[#d7dae0]",
   forest: "bg-forest/[0.08] text-forest",
   neutral: "bg-paper-deep text-ink-soft",
 } as const;

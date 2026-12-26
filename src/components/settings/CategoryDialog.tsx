@@ -11,8 +11,8 @@ import { useServerForm } from "@/components/ui/useServerForm";
 import type { Category } from "@/lib/types";
 
 const PALETTE = [
-  "#16a34a",
-  "#0f6b4f",
+  "#4ade80",
+  "#d2d5da",
   "#0ea5e9",
   "#6366f1",
   "#8b5cf6",
@@ -119,7 +119,7 @@ export function CategoryDialog({ onClose, category }: CategoryDialogProps) {
                 className={`grid size-9 place-items-center rounded-xl border text-lg transition ${
                   icon === emoji
                     ? "border-forest bg-forest/[0.07]"
-                    : "border-line bg-white hover:bg-paper-deep/50"
+                    : "border-line bg-[#1a1c1f] hover:bg-paper-deep/50"
                 }`}
               >
                 {emoji}
@@ -154,7 +154,7 @@ export function CategoryDialog({ onClose, category }: CategoryDialogProps) {
             })}
             <label
               title="Pick a custom colour"
-              className="relative grid size-8 cursor-pointer place-items-center overflow-hidden rounded-full border border-dashed border-ink-soft/40 bg-white text-sm font-bold text-ink-soft transition hover:bg-paper-deep/50"
+              className="relative grid size-8 cursor-pointer place-items-center overflow-hidden rounded-full border border-dashed border-ink-soft/40 bg-[#1a1c1f] text-sm font-bold text-ink-soft transition hover:bg-paper-deep/50"
             >
               +
               <input

@@ -60,7 +60,7 @@ function StatTile({
 }) {
   const tints = {
     forest: "bg-forest/[0.08] text-forest",
-    saffron: "bg-[#fbf1df] text-[#a56b17]",
+    saffron: "bg-[#24262a] text-[#d7dae0]",
     neutral: "bg-paper-deep text-ink-soft",
   } as const;
   return (
@@ -208,7 +208,7 @@ export function IncomeBrowser({
               </button>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-[28px] border border-line bg-cream shadow-[0_1px_2px_rgba(28,42,36,0.03)]">
+            <div className="overflow-hidden rounded-[28px] border border-line bg-cream shadow-[0_1px_2px_rgba(241, 242, 243,0.03)]">
               <ul className="divide-y divide-line/60">
                 {filtered.map((income) => {
                   const canModify = isAdmin || income.userId === currentUserId;
@@ -263,7 +263,7 @@ export function IncomeBrowser({
                               successMessage="Income entry deleted."
                               variant="ghost"
                               size="icon-sm"
-                              className="hover:bg-rose-50 hover:text-rose-600"
+                              className="hover:bg-rose-500/10 hover:text-rose-300"
                               aria-label={`Delete ${income.source}`}
                               title="Delete income"
                             >

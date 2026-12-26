@@ -127,7 +127,7 @@ export function BillDialog({ onClose, categories, bill }: BillDialogProps) {
                     className={`flex min-w-0 items-center gap-2 rounded-2xl border px-2.5 py-2 text-left text-[13px] font-semibold transition ${
                       selected
                         ? "border-forest bg-forest/[0.06] text-ink shadow-[inset_0_0_0_1px_var(--color-forest)]"
-                        : "border-line bg-white text-ink-soft hover:border-forest/25 hover:bg-paper-deep/40"
+                        : "border-line bg-[#17171a] text-ink-soft hover:border-forest/25 hover:bg-paper-deep/40"
                     }`}
                   >
                     <span

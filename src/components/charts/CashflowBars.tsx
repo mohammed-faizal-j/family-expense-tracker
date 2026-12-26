@@ -51,13 +51,13 @@ export function CashflowBars({ data }: { data: MonthCashflow[] }) {
             >
               <div className="flex h-[188px] items-end justify-center gap-1.5 border-b border-line/80 sm:gap-2.5">
                 <span
-                  className={`w-[16px] rounded-t-md bg-gradient-to-t from-forest to-[#37a37d] transition-all duration-500 sm:w-[22px] ${
+                  className={`w-[16px] rounded-t-md bg-gradient-to-t from-forest to-[#aeb3bb] transition-all duration-500 sm:w-[22px] ${
                     isActive ? "" : "opacity-45 group-hover:opacity-80"
                   }`}
                   style={{ height: `${incomeHeight}%` }}
                 />
                 <span
-                  className={`w-[16px] rounded-t-md bg-gradient-to-t from-[#d58d27] to-[#f3c06a] transition-all duration-500 sm:w-[22px] ${
+                  className={`w-[16px] rounded-t-md bg-gradient-to-t from-[#a8adb6] to-[#dadde2] transition-all duration-500 sm:w-[22px] ${
                     isActive ? "" : "opacity-45 group-hover:opacity-80"
                   }`}
                   style={{ height: `${expenseHeight}%` }}

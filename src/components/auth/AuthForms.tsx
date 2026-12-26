@@ -69,9 +69,9 @@ export function SignupForm() {
       {state.needsEmailConfirm ? (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium leading-5 text-emerald-900"
+          className="flex items-start gap-2.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium leading-5 text-emerald-100"
         >
-          <MailCheck className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+          <MailCheck className="mt-0.5 size-4 shrink-0 text-emerald-300" aria-hidden="true" />
           <span>
             Almost there! We sent a confirmation link to your email. Confirm it, then sign in to
             set up your household.

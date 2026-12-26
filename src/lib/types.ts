@@ -133,7 +133,7 @@ export interface ActionResult {
 }
 
 export const DEFAULT_CATEGORIES: ReadonlyArray<CategoryInput> = [
-  { name: "Groceries", icon: "🛒", color: "#16a34a" },
+  { name: "Groceries", icon: "🛒", color: "#4ade80" },
   { name: "Rent", icon: "🏠", color: "#6366f1" },
   { name: "Utilities", icon: "💡", color: "#f59e0b" },
   { name: "Transport", icon: "🚗", color: "#0ea5e9" },

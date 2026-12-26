@@ -49,7 +49,7 @@ function StatTile({
   tint: "saffron" | "forest" | "neutral";
 }) {
   const tints = {
-    saffron: "bg-[#fbf1df] text-[#a56b17]",
+    saffron: "bg-[#24262a] text-[#d7dae0]",
     forest: "bg-forest/[0.08] text-forest",
     neutral: "bg-paper-deep text-ink-soft",
   } as const;
@@ -158,7 +158,7 @@ export function ExpensesBrowser({
 
       {expenses.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-[28px] border border-dashed border-line bg-cream/70 px-6 py-14 text-center">
-          <span className="grid size-16 place-items-center rounded-3xl bg-[#fbf1df] text-[#a56b17]">
+          <span className="grid size-16 place-items-center rounded-3xl bg-[#24262a] text-[#d7dae0]">
             <ReceiptText className="size-7" />
           </span>
           <h2 className="mt-4 font-display text-[26px] font-semibold text-ink">
@@ -258,7 +258,7 @@ export function ExpensesBrowser({
               </button>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-[28px] border border-line bg-cream shadow-[0_1px_2px_rgba(28,42,36,0.03)]">
+            <div className="overflow-hidden rounded-[28px] border border-line bg-cream shadow-[0_1px_2px_rgba(241, 242, 243,0.03)]">
               {groups.map(([date, items], groupIndex) => (
                 <section key={date} className={groupIndex > 0 ? "border-t border-line/70" : undefined}>
                   <header className="flex items-center justify-between gap-3 bg-paper-deep/40 px-4 py-2.5 sm:px-6">
@@ -326,7 +326,7 @@ export function ExpensesBrowser({
                                   successMessage="Expense deleted."
                                   variant="ghost"
                                   size="icon-sm"
-                                  className="hover:bg-rose-50 hover:text-rose-600"
+                                  className="hover:bg-rose-500/10 hover:text-rose-300"
                                   aria-label={`Delete ${expense.description}`}
                                   title="Delete expense"
                                 >

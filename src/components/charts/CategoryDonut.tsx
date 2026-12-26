@@ -8,7 +8,7 @@ interface CategoryDonutProps {
   maxLegend?: number;
 }
 
-const FOLD_COLOR = "#b7ae9d";
+const FOLD_COLOR = "#4a4d53";
 
 /** Donut + legend of spending by category, folding the tail into "Others". */
 export function CategoryDonut({ slices, totalPaise, maxLegend = 5 }: CategoryDonutProps) {

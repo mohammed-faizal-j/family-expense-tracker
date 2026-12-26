@@ -50,7 +50,7 @@ export function BudgetDialog({ onClose, available, existing }: BudgetDialogProps
         <FormError message={state.error} />
 
         {editing && existing ? (
-          <div className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-line bg-[#1a1c1f] px-4 py-3">
             <span
               className="grid size-10 place-items-center rounded-xl text-lg"
               style={{ backgroundColor: withAlpha(existing.categoryColor, 0.16) }}
